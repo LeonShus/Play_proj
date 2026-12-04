@@ -8,24 +8,17 @@ export type TextAreaProps = Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "s
   StyledTextAreaProps;
 
 export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextArea(
-  {
-    "aria-invalid": ariaInvalid,
-    height = "md",
-    invalid,
-    resize = "none",
-    width = "full",
-    ...props
-  },
+  { "aria-invalid": ariaInvalid, invalid, resize = "none", rows = 3, width = "full", ...props },
   ref,
 ) {
   return (
     <StyledTextArea
       {...props}
       aria-invalid={ariaInvalid ?? invalid}
-      height={height}
       invalid={invalid}
       ref={ref}
       resize={resize}
+      rows={rows}
       width={width}
     />
   );

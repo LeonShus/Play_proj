@@ -25,6 +25,10 @@ export const StyledSelectRoot = styled("div", {
   fontFamily: windows95Theme.typography.fontFamily,
   fontSize: windows95Theme.typography.fontSize,
   lineHeight: windows95Theme.typography.lineHeight,
+  [`@media ${windows95Theme.media.mobile}`]: {
+    fontSize: windows95Theme.typography.mobile.fontSize,
+    lineHeight: windows95Theme.typography.mobile.lineHeight,
+  },
 }));
 
 export const StyledSelectTrigger = styled("button", {
@@ -106,6 +110,21 @@ export const StyledSelectTrigger = styled("button", {
   "&:disabled::after": {
     borderTopColor: windows95Theme.colors.disabledText,
   },
+  [`@media ${windows95Theme.media.mobile}`]: {
+    height: windows95Theme.metrics.mobile.selectHeight,
+    padding: `0 ${windows95Theme.metrics.mobile.selectArrowWidth} 0 ${windows95Theme.metrics.mobile.selectPaddingInline}`,
+    fontSize: windows95Theme.typography.mobile.fontSize,
+    lineHeight: windows95Theme.typography.mobile.lineHeight,
+    "&::before": {
+      width: windows95Theme.metrics.mobile.selectArrowWidth,
+    },
+    "&::after": {
+      right: windows95Theme.metrics.mobile.selectArrowInset,
+      borderTopWidth: "5px",
+      borderRightWidth: "4px",
+      borderLeftWidth: "4px",
+    },
+  },
   "@media (forced-colors: active)": {
     forcedColorAdjust: "none",
   },
@@ -153,6 +172,9 @@ export const StyledSelectDropdown = styled("div")({
     boxShadow: `inset 1px 1px 0 ${windows95Theme.colors.light}, inset -1px -1px 0 ${windows95Theme.colors.shadow}`,
   },
   scrollbarColor: `${windows95Theme.colors.buttonFace} ${windows95Theme.colors.buttonFace}`,
+  [`@media ${windows95Theme.media.mobile}`]: {
+    maxHeight: windows95Theme.metrics.mobile.selectDropdownMaxHeight,
+  },
 });
 
 export const StyledSelectOption = styled("div", {
@@ -176,6 +198,12 @@ export const StyledSelectOption = styled("div", {
     background: windows95Theme.colors.titleBar,
     color: windows95Theme.colors.titleBarText,
   },
+  [`@media ${windows95Theme.media.mobile}`]: {
+    minHeight: windows95Theme.metrics.mobile.selectOptionHeight,
+    paddingInline: windows95Theme.metrics.mobile.selectOptionPaddingInline,
+    fontSize: windows95Theme.typography.mobile.fontSize,
+    lineHeight: windows95Theme.typography.mobile.lineHeight,
+  },
 }));
 
 export const StyledSelectEmpty = styled("div")({
@@ -184,6 +212,12 @@ export const StyledSelectEmpty = styled("div")({
   color: windows95Theme.colors.disabledText,
   lineHeight: windows95Theme.metrics.selectOptionHeight,
   whiteSpace: "nowrap",
+  [`@media ${windows95Theme.media.mobile}`]: {
+    minHeight: windows95Theme.metrics.mobile.selectOptionHeight,
+    paddingInline: windows95Theme.metrics.mobile.selectOptionPaddingInline,
+    fontSize: windows95Theme.typography.mobile.fontSize,
+    lineHeight: windows95Theme.metrics.mobile.selectOptionHeight,
+  },
 });
 
 export const StyledSelectHiddenInput = styled("input")({

@@ -52,6 +52,11 @@ export const StyledCloseButton = styled("button")({
     cursor: "default",
     textShadow: `1px 1px 0 ${windows95Theme.colors.highlight}`,
   },
+  [`@media ${windows95Theme.media.mobile}`]: {
+    width: windows95Theme.metrics.mobile.closeButtonSize,
+    height: windows95Theme.metrics.mobile.closeButtonSize,
+    fontSize: windows95Theme.metrics.mobile.closeButtonGlyphSize,
+  },
   "@media (forced-colors: active)": {
     forcedColorAdjust: "none",
   },

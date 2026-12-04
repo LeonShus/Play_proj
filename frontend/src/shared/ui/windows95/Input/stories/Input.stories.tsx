@@ -11,12 +11,16 @@ const meta = preview.meta({
   tags: ["autodocs"],
   args: {
     placeholder: "Введите значение",
-    width: "md",
+    width: "full",
   },
   argTypes: {
     invalid: { control: "boolean" },
     disabled: { control: "boolean" },
     readOnly: { control: "boolean" },
+    width: {
+      control: "select",
+      options: ["auto", "sm", "md", "lg", "full"],
+    },
   },
 });
 

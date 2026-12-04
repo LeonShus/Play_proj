@@ -10,14 +10,13 @@ const meta = preview.meta({
   },
   tags: ["autodocs"],
   args: {
-    height: "md",
     placeholder: "Введите текст",
-    width: "md",
+    rows: 3,
+    width: "full",
   },
   argTypes: {
-    height: {
-      control: "select",
-      options: ["sm", "md", "lg"],
+    rows: {
+      control: { type: "number", min: 1, max: 20, step: 1 },
     },
     invalid: { control: "boolean" },
     readOnly: { control: "boolean" },
@@ -38,6 +37,13 @@ export const Focused = meta.story({
   args: {
     autoFocus: true,
     defaultValue: "Focused text area",
+  },
+});
+
+export const SixRows = meta.story({
+  args: {
+    defaultValue: "Text area with six rows",
+    rows: 6,
   },
 });
 

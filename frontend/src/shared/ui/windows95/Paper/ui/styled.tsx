@@ -41,6 +41,12 @@ export const StyledPaper = styled("div", {
           boxShadow: `inset 1px 1px 0 ${windows95Theme.colors.light}, inset -1px -1px 0 ${windows95Theme.colors.shadow}`,
         }),
 
+  [`@media ${windows95Theme.media.mobile}`]: {
+    padding: windows95Theme.metrics.mobile.paperPadding[padding],
+    fontSize: windows95Theme.typography.mobile.fontSize,
+    lineHeight: windows95Theme.typography.mobile.lineHeight,
+  },
+
   "@media (forced-colors: active)": {
     forcedColorAdjust: "none",
   },

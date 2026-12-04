@@ -17,6 +17,9 @@ export const StyledCheckboxGroup = styled("div", {
   flexDirection: orientation === "vertical" ? "column" : "row",
   flexWrap: orientation === "vertical" ? "nowrap" : "wrap",
   gap: windows95Theme.metrics.checkboxGroupGap,
+  [`@media ${windows95Theme.media.mobile}`]: {
+    gap: windows95Theme.metrics.mobile.checkboxGroupGap,
+  },
 }));
 
 export const StyledCheckboxLabel = styled("label", {
@@ -25,12 +28,21 @@ export const StyledCheckboxLabel = styled("label", {
   display: "inline-flex",
   alignItems: "center",
   gap: windows95Theme.metrics.checkboxGap,
+  minWidth: windows95Theme.metrics.checkboxTargetSize,
+  minHeight: windows95Theme.metrics.checkboxTargetSize,
   color: disabled ? windows95Theme.colors.disabledText : windows95Theme.colors.buttonText,
   cursor: disabled ? "default" : "pointer",
   fontFamily: windows95Theme.typography.fontFamily,
   fontSize: windows95Theme.typography.fontSize,
   lineHeight: windows95Theme.typography.lineHeight,
   userSelect: "none",
+  [`@media ${windows95Theme.media.mobile}`]: {
+    minWidth: windows95Theme.metrics.mobile.checkboxTargetSize,
+    minHeight: windows95Theme.metrics.mobile.checkboxTargetSize,
+    gap: windows95Theme.metrics.mobile.checkboxGap,
+    fontSize: windows95Theme.typography.mobile.fontSize,
+    lineHeight: windows95Theme.typography.mobile.lineHeight,
+  },
 }));
 
 export const StyledCheckboxInput = styled("input")({
@@ -70,6 +82,14 @@ export const StyledCheckboxInput = styled("input")({
   },
   "&:disabled::after": {
     borderColor: windows95Theme.colors.disabledText,
+  },
+  [`@media ${windows95Theme.media.mobile}`]: {
+    width: windows95Theme.metrics.mobile.checkboxSize,
+    height: windows95Theme.metrics.mobile.checkboxSize,
+    "&::after": {
+      width: windows95Theme.metrics.mobile.checkboxMarkWidth,
+      height: windows95Theme.metrics.mobile.checkboxMarkHeight,
+    },
   },
   "@media (forced-colors: active)": {
     forcedColorAdjust: "none",

@@ -36,9 +36,9 @@ export const StyledButton = styled("button", {
 
   ...(size === "compact"
     ? {
-        minWidth: 0,
-        height: "21px",
-        paddingInline: "8px",
+        minWidth: windows95Theme.metrics.buttonCompactMinWidth,
+        height: windows95Theme.metrics.buttonCompactHeight,
+        paddingInline: windows95Theme.metrics.buttonCompactPaddingInline,
       }
     : {}),
 
@@ -61,6 +61,22 @@ export const StyledButton = styled("button", {
     color: windows95Theme.colors.disabledText,
     cursor: "default",
     textShadow: `1px 1px 0 ${windows95Theme.colors.highlight}`,
+  },
+  [`@media ${windows95Theme.media.mobile}`]: {
+    height:
+      size === "compact"
+        ? windows95Theme.metrics.mobile.buttonCompactHeight
+        : windows95Theme.metrics.mobile.buttonHeight,
+    minWidth:
+      size === "compact"
+        ? windows95Theme.metrics.mobile.buttonCompactMinWidth
+        : windows95Theme.metrics.mobile.buttonMinWidth,
+    paddingInline:
+      size === "compact"
+        ? windows95Theme.metrics.mobile.buttonCompactPaddingInline
+        : windows95Theme.metrics.mobile.buttonPaddingInline,
+    fontSize: windows95Theme.typography.mobile.fontSize,
+    lineHeight: windows95Theme.typography.mobile.lineHeight,
   },
   "@media (forced-colors: active)": {
     forcedColorAdjust: "none",

@@ -17,6 +17,13 @@ export const StyledHeader = styled("div")({
   fontWeight: "bold",
   lineHeight: windows95Theme.typography.lineHeight,
   userSelect: "none",
+  [`@media ${windows95Theme.media.mobile}`]: {
+    minHeight: windows95Theme.metrics.mobile.headerHeight,
+    gap: windows95Theme.metrics.mobile.headerGap,
+    padding: `${windows95Theme.metrics.mobile.headerPaddingBlock} ${windows95Theme.metrics.mobile.headerPaddingEnd} ${windows95Theme.metrics.mobile.headerPaddingBlock} ${windows95Theme.metrics.mobile.headerPaddingStart}`,
+    fontSize: windows95Theme.typography.mobile.fontSize,
+    lineHeight: windows95Theme.typography.mobile.lineHeight,
+  },
 
   "@media (forced-colors: active)": {
     forcedColorAdjust: "none",

@@ -3,20 +3,20 @@ import styled from "@emotion/styled";
 import { windows95Theme } from "../../theme";
 
 export type StyledTextAreaProps = {
-  height?: "sm" | "md" | "lg";
   invalid?: boolean;
   resize?: "none" | "vertical";
   width?: "auto" | "sm" | "md" | "lg" | "full";
 };
 
 export const StyledTextArea = styled("textarea", {
-  shouldForwardProp: (prop) =>
-    prop !== "height" && prop !== "invalid" && prop !== "resize" && prop !== "width",
-})<StyledTextAreaProps>(({ height = "md", invalid, resize = "none", width = "full" }) => ({
+  shouldForwardProp: (prop) => prop !== "invalid" && prop !== "resize" && prop !== "width",
+})<StyledTextAreaProps>(({ invalid, resize = "none", width = "full" }) => ({
   display: "block",
-  width: windows95Theme.metrics.inputWidth[width],
+  boxSizing: "border-box",
+  width: width === "auto" ? "auto" : "100%",
+  maxWidth:
+    width === "auto" || width === "full" ? "none" : windows95Theme.metrics.inputWidth[width],
   minWidth: 0,
-  height: windows95Theme.metrics.textAreaHeight[height],
   padding: windows95Theme.metrics.textAreaPadding,
   border: `${windows95Theme.metrics.inputBorderWidth} solid ${windows95Theme.colors.darkShadow}`,
   borderTopColor: windows95Theme.colors.darkShadow,
@@ -51,6 +51,11 @@ export const StyledTextArea = styled("textarea", {
   "&::placeholder": {
     color: windows95Theme.colors.shadow,
     opacity: 1,
+  },
+  [`@media ${windows95Theme.media.mobile}`]: {
+    padding: windows95Theme.metrics.mobile.textAreaPadding,
+    fontSize: windows95Theme.typography.mobile.fontSize,
+    lineHeight: windows95Theme.typography.mobile.lineHeight,
   },
   "@media (forced-colors: active)": {
     forcedColorAdjust: "none",

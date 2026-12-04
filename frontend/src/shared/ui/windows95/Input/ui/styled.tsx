@@ -11,7 +11,10 @@ export const StyledInput = styled("input", {
   shouldForwardProp: (prop) => prop !== "invalid" && prop !== "width",
 })<StyledInputProps>(({ invalid, width = "full" }) => ({
   display: "block",
-  width: windows95Theme.metrics.inputWidth[width],
+  boxSizing: "border-box",
+  width: width === "auto" ? "auto" : "100%",
+  maxWidth:
+    width === "auto" || width === "full" ? "none" : windows95Theme.metrics.inputWidth[width],
   minWidth: 0,
   height: windows95Theme.metrics.inputHeight,
   padding: `0 ${windows95Theme.metrics.inputPaddingInline}`,
@@ -47,6 +50,12 @@ export const StyledInput = styled("input", {
   "&::placeholder": {
     color: windows95Theme.colors.shadow,
     opacity: 1,
+  },
+  [`@media ${windows95Theme.media.mobile}`]: {
+    height: windows95Theme.metrics.mobile.inputHeight,
+    paddingInline: windows95Theme.metrics.mobile.inputPaddingInline,
+    fontSize: windows95Theme.typography.mobile.fontSize,
+    lineHeight: windows95Theme.typography.mobile.lineHeight,
   },
   "@media (forced-colors: active)": {
     forcedColorAdjust: "none",

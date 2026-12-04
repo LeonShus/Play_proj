@@ -17,6 +17,9 @@ export const StyledRadioGroup = styled("div", {
   flexDirection: orientation === "vertical" ? "column" : "row",
   flexWrap: orientation === "vertical" ? "nowrap" : "wrap",
   gap: windows95Theme.metrics.radioGroupGap,
+  [`@media ${windows95Theme.media.mobile}`]: {
+    gap: windows95Theme.metrics.mobile.radioGroupGap,
+  },
 }));
 
 export const StyledRadioLabel = styled("label", {
@@ -25,12 +28,21 @@ export const StyledRadioLabel = styled("label", {
   display: "inline-flex",
   alignItems: "center",
   gap: windows95Theme.metrics.radioGap,
+  minWidth: windows95Theme.metrics.radioTargetSize,
+  minHeight: windows95Theme.metrics.radioTargetSize,
   color: disabled ? windows95Theme.colors.disabledText : windows95Theme.colors.buttonText,
   cursor: disabled ? "default" : "pointer",
   fontFamily: windows95Theme.typography.fontFamily,
   fontSize: windows95Theme.typography.fontSize,
   lineHeight: windows95Theme.typography.lineHeight,
   userSelect: "none",
+  [`@media ${windows95Theme.media.mobile}`]: {
+    minWidth: windows95Theme.metrics.mobile.radioTargetSize,
+    minHeight: windows95Theme.metrics.mobile.radioTargetSize,
+    gap: windows95Theme.metrics.mobile.radioGap,
+    fontSize: windows95Theme.typography.mobile.fontSize,
+    lineHeight: windows95Theme.typography.mobile.lineHeight,
+  },
 }));
 
 export const StyledRadioInput = styled("input")({
@@ -69,6 +81,14 @@ export const StyledRadioInput = styled("input")({
   },
   "&:disabled::after": {
     background: windows95Theme.colors.disabledText,
+  },
+  [`@media ${windows95Theme.media.mobile}`]: {
+    width: windows95Theme.metrics.mobile.radioSize,
+    height: windows95Theme.metrics.mobile.radioSize,
+    "&::after": {
+      width: windows95Theme.metrics.mobile.radioDotSize,
+      height: windows95Theme.metrics.mobile.radioDotSize,
+    },
   },
   "@media (forced-colors: active)": {
     forcedColorAdjust: "none",
