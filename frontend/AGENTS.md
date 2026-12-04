@@ -25,3 +25,12 @@ release. Add a tool name to select part of the graph. For example, run
 - [ ] If setup, runtime, or package-manager behavior looks wrong, run `vp env doctor` and include its output when asking for help.
 
 <!--VITE PLUS END-->
+
+## UI component structure
+
+- Each shared UI element lives in a PascalCase folder named after the element, for example `shared/ui/windows95/Button`.
+- The element folder contains `index.ts`, which exports only that element and its public types.
+- `ui/Component.tsx` contains the component API, native props, behavior, and ref forwarding.
+- `ui/styled.tsx` contains Emotion styled elements and wrappers next to the component. Every styled element inside the file uses a PascalCase name with the `Styled` prefix.
+- `stories/` contains the component stories and any story-only mocks, fixtures, or helpers.
+- Shared visual tokens belong to the theme object at the UI-kit root and are imported by styled elements instead of being hardcoded.

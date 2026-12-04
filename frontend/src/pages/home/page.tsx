@@ -1,7 +1,11 @@
+import { useState } from "react";
+
 import { useGetUsers } from "@/shared/api/users";
 import { AuthPanel } from "@/modules/auth/widget/auth-panel";
+import { Button, Paper, windows95Theme } from "@/shared/ui/windows95";
 
 export function HomePage() {
+  const [isPressed, setIsPressed] = useState(false);
   // Список пользователей приходит через стабильную API-точку модуля.
   const usersQuery = useGetUsers();
   const users = usersQuery.data?.data.users ?? [];
@@ -20,6 +24,26 @@ export function HomePage() {
       <div className="mt-10">
         <AuthPanel />
       </div>
+
+      <section
+        className="mt-10 p-4"
+        data-testid="windows95-button-showcase"
+        style={{ backgroundColor: windows95Theme.colors.desktop }}
+      >
+        <Paper className="p-4">
+          <p className="text-sm" style={{ color: windows95Theme.colors.buttonText }}>
+            Windows 95 / Button states
+          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <Button>Normal</Button>
+            <Button pressed={isPressed} onClick={() => setIsPressed((current) => !current)}>
+              {isPressed ? "Pressed" : "Toggle"}
+            </Button>
+            <Button disabled>Disabled</Button>
+            <Button className="min-w-[120px]">Tab to focus</Button>
+          </div>
+        </Paper>
+      </section>
 
       {/* Отдельные состояния запроса не смешиваются с состоянием данных. */}
       {usersQuery.isPending ? (
