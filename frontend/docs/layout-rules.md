@@ -76,6 +76,36 @@
 
 Для управляемого состояния используем `value` и `onChange` на `Radio.Group`. Общие свойства `name` и `disabled` задаём на группе, а `disabled` отдельного варианта — на конкретном `Radio`.
 
+### `Checkbox`
+
+Используем `Checkbox.Group` для выбора одного или нескольких значений из небольшого числа видимых вариантов. Состояние группы хранится массивом на `Checkbox.Group`, а отдельные варианты описываются дочерними `Checkbox`.
+
+```tsx
+<Checkbox.Group defaultValue={["email"]} name="notifications">
+  <Checkbox value="email">Email</Checkbox>
+  <Checkbox value="sms">SMS</Checkbox>
+</Checkbox.Group>
+```
+
+Для управляемого состояния используем `value` и `onChange` на `Checkbox.Group`; обработчик получает массив выбранных значений. Общие свойства `name` и `disabled` задаём на группе, а `disabled` отдельного варианта — на конкретном `Checkbox`.
+
+### `Select`
+
+Используем `Select` для выбора одного значения из списка, когда варианты не нужно показывать одновременно. Варианты передаём через `options`; открытый список является частью самого `Select` и поддерживает мышь, клавиатуру и `Esc` для отмены открытия.
+
+```tsx
+<Select
+  name="operating-system"
+  options={[
+    { label: "Windows 95", value: "win95" },
+    { label: "Windows 98", value: "win98" },
+  ]}
+  placeholder="Выберите систему"
+/>
+```
+
+Для управляемого состояния используем `value` и `onChange`; обработчик получает выбранное значение и его option. Размер по ширине задаём через preset `width`: `auto`, `sm`, `md`, `lg` или `full`. Состояния `disabled`, `invalid` и открытие списка задаём через props компонента.
+
 ## Добавление новых элементов
 
 Каждый новый элемент UI kit должен иметь:
