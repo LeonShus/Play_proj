@@ -11,6 +11,8 @@
 - TanStack Query — получение и кеширование данных API
 - React Hook Form + Zod — формы и валидация
 - Tailwind CSS — стили
+- Emotion — стилизация элементов UI kit
+- Storybook — изолированный просмотр и документирование UI kit
 - Orval — генерация типов, API-клиента и React Query-хуков из OpenAPI
 
 ### Backend
@@ -55,6 +57,9 @@
 │   │   ├── pages/
 │   │   │   └── [page]/      # собирает страницу из частей модулей
 │   │   └── main.tsx         # техническая точка запуска React/Vite
+│   ├── docs/
+│   │   └── layout-rules.md  # правила вёрстки и использования UI kit
+│   ├── .storybook/          # конфигурация Storybook
 │   └── orval.config.ts
 ├── backend/
 │   ├── package.json
@@ -111,6 +116,14 @@
 - Каждый предметный модуль живёт в `src/modules/[module]/`. Его внутренняя реализация остаётся рядом и не разрастается по корню `src/`.
 - `src/pages/` только собирает страницы из частей модулей и не становится местом для бизнес-логики.
 - Новую корневую папку в `src/` добавляем только при явной потребности и отдельно фиксируем её назначение в этом README.
+
+### UI kit и Storybook
+
+- Общие элементы интерфейса находятся в `frontend/src/shared/ui`.
+- Сейчас Win95 UI kit содержит `Button` и `Paper` в `frontend/src/shared/ui/windows95`.
+- Stories элементов хранятся в папках `stories/` рядом с соответствующим элементом; там же можно размещать моки и fixtures.
+- Storybook запускается командами `pnpm run sb` и `pnpm run build-sb` из `frontend/`.
+- Подробные правила выбора элементов и их использования находятся в [frontend/docs/layout-rules.md](frontend/docs/layout-rules.md).
 
 ### Комментарии в коде
 
