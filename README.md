@@ -120,7 +120,7 @@
 ### UI kit и Storybook
 
 - Общие элементы интерфейса находятся в `frontend/src/shared/ui`.
-- Сейчас Win95 UI kit содержит `Button` и `Paper` в `frontend/src/shared/ui/windows95`.
+- Сейчас Win95 UI kit содержит `Button`, `Input`, `TextArea`, `Radio` и `Paper` в `frontend/src/shared/ui/windows95`.
 - Stories элементов хранятся в папках `stories/` рядом с соответствующим элементом; там же можно размещать моки и fixtures.
 - Storybook запускается командами `pnpm run sb` и `pnpm run build-sb` из `frontend/`.
 - Подробные правила выбора элементов и их использования находятся в [frontend/docs/layout-rules.md](frontend/docs/layout-rules.md).

@@ -30,10 +30,8 @@ export function HomePage() {
         data-testid="windows95-button-showcase"
         style={{ backgroundColor: windows95Theme.colors.desktop }}
       >
-        <Paper className="p-4">
-          <p className="text-sm" style={{ color: windows95Theme.colors.buttonText }}>
-            Windows 95 / Button states
-          </p>
+        <Paper padding="lg">
+          <p className="text-sm">Windows 95 / Button states</p>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <Button>Normal</Button>
             <Button pressed={isPressed} onClick={() => setIsPressed((current) => !current)}>

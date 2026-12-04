@@ -13,6 +13,7 @@ import {
 } from "@/shared/api/auth";
 import { getGetUsersQueryKey } from "@/shared/api/users";
 import type { GetCurrentUser200User } from "@/generated/model";
+import { Input } from "@/shared/ui/windows95";
 
 // Локальные схемы уточняют пользовательский ввод до отправки в API.
 const signInSchema = z.object({
@@ -102,19 +103,14 @@ function SignInForm({ onSuccess }: { onSuccess: () => Promise<void> }) {
     <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
       <label className="block text-sm font-medium text-slate-700">
         Email
-        <input
-          autoComplete="email"
-          className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
-          type="email"
-          {...register("email")}
-        />
+        <Input autoComplete="email" className="mt-1" type="email" {...register("email")} />
         <FieldError message={errors.email?.message} />
       </label>
       <label className="block text-sm font-medium text-slate-700">
         Пароль
-        <input
+        <Input
           autoComplete="current-password"
-          className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+          className="mt-1"
           type="password"
           {...register("password")}
         />
@@ -167,38 +163,24 @@ function RegisterForm({ onSuccess }: { onSuccess: () => Promise<void> }) {
     <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
       <label className="block text-sm font-medium text-slate-700">
         Имя
-        <input
-          autoComplete="name"
-          className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
-          type="text"
-          {...register("name")}
-        />
+        <Input autoComplete="name" className="mt-1" type="text" {...register("name")} />
         <FieldError message={errors.name?.message} />
       </label>
       <label className="block text-sm font-medium text-slate-700">
         Email
-        <input
-          autoComplete="email"
-          className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
-          type="email"
-          {...register("email")}
-        />
+        <Input autoComplete="email" className="mt-1" type="email" {...register("email")} />
         <FieldError message={errors.email?.message} />
       </label>
       <label className="block text-sm font-medium text-slate-700">
         День рождения
-        <input
-          className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
-          type="date"
-          {...register("birthDay")}
-        />
+        <Input className="mt-1" type="date" {...register("birthDay")} />
         <FieldError message={errors.birthDay?.message} />
       </label>
       <label className="block text-sm font-medium text-slate-700">
         Пароль
-        <input
+        <Input
           autoComplete="new-password"
-          className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+          className="mt-1"
           type="password"
           {...register("password")}
         />

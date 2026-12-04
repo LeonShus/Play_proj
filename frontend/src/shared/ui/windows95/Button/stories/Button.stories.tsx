@@ -40,7 +40,7 @@ export const Disabled = meta.story({
 
 export const AllStates = meta.story({
   render: (args) => (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
+    <div>
       <Button {...args} pressed={false} disabled={false}>
         Normal
       </Button>

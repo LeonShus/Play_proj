@@ -11,7 +11,7 @@ const meta = preview.meta({
   tags: ["autodocs"],
   args: {
     children: "Windows 95 surface",
-    style: { padding: "16px" },
+    padding: "lg",
   },
   argTypes: {
     variant: {
@@ -37,12 +37,12 @@ export const Flat = meta.story({
 
 export const AllVariants = meta.story({
   render: () => (
-    <div style={{ display: "grid", gap: "12px", minWidth: "240px" }}>
-      <Paper style={{ padding: "16px" }}>Raised</Paper>
-      <Paper style={{ padding: "16px" }} variant="sunken">
+    <div>
+      <Paper padding="lg">Raised</Paper>
+      <Paper padding="lg" variant="sunken">
         Sunken
       </Paper>
-      <Paper style={{ padding: "16px" }} variant="flat">
+      <Paper padding="lg" variant="flat">
         Flat
       </Paper>
     </div>

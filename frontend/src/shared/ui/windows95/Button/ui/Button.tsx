@@ -4,19 +4,11 @@ import type { ButtonHTMLAttributes } from "react";
 import { StyledButton } from "./styled";
 import type { StyledButtonProps } from "./styled";
 
-export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & StyledButtonProps;
+export type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "style"> &
+  StyledButtonProps;
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  {
-    children,
-    className,
-    disabled,
-    pressed,
-    size = "default",
-    style,
-    type = "button",
-    ...buttonProps
-  },
+  { children, className, disabled, pressed, size = "default", type = "button", ...buttonProps },
   ref,
 ) {
   return (
@@ -28,7 +20,6 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       disabled={disabled}
       ref={ref}
       size={size}
-      style={style}
       type={type}
     >
       {children}
