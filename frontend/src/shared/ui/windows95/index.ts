@@ -7,6 +7,10 @@ export type {
   CheckboxProps,
   CheckboxValue,
 } from "./Checkbox";
+export { CloseButton } from "./CloseButton";
+export type { CloseButtonProps } from "./CloseButton";
+export { Header } from "./Header";
+export type { HeaderProps } from "./Header";
 export { Input } from "./Input";
 export type { InputProps } from "./Input";
 export { Paper } from "./Paper";

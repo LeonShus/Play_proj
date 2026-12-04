@@ -64,6 +64,13 @@ export const windows95Theme = {
     selectOptionPaddingInline: "4px",
     selectDropdownOffset: "1px",
     selectDropdownMaxHeight: "136px",
+    closeButtonSize: "14px",
+    closeButtonGlyphSize: "11px",
+    headerHeight: "18px",
+    headerPaddingBlock: "2px",
+    headerPaddingStart: "3px",
+    headerPaddingEnd: "2px",
+    headerGap: "3px",
     focusInset: "4px",
   },
 } as const;
