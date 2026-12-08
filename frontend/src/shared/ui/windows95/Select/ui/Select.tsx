@@ -56,6 +56,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
     "aria-invalid": ariaInvalid,
     "aria-label": ariaLabel,
     "aria-labelledby": ariaLabelledBy,
+    "aria-required": ariaRequired,
     className,
     defaultOpen = false,
     defaultValue,
@@ -225,7 +226,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
         aria-invalid={ariaInvalid ?? invalid}
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledBy}
-        aria-required={required || undefined}
+        aria-required={ariaRequired ?? (required || undefined)}
         disabled={disabled}
         id={id}
         onClick={() => (isOpen ? setOpenState(false) : openDropdown())}
