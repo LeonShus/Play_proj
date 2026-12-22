@@ -35,4 +35,6 @@ export { Tabs } from "./Tabs";
 export type { TabsListProps, TabsPanelProps, TabsProps, TabsTabProps } from "./Tabs";
 export { TextArea } from "./TextArea";
 export type { TextAreaProps } from "./TextArea";
+export { Toaster, useToast } from "./Toaster";
+export type { ToastOptions, ToastPosition, ToasterProps } from "./Toaster";
 export { windows95Theme } from "./theme";

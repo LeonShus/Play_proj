@@ -4,11 +4,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
 
+import { LoginForm } from "@/features/LoginForm";
 import {
   getGetCurrentUserQueryKey,
   useGetCurrentUser,
   useRegister,
-  useSignIn,
   useSignOut,
 } from "@/shared/api/auth";
 import { getGetUsersQueryKey } from "@/shared/api/users";
@@ -16,11 +16,6 @@ import type { GetCurrentUser200User } from "@/generated/model";
 import { Input } from "@/shared/ui/windows95";
 
 // Локальные схемы уточняют пользовательский ввод до отправки в API.
-const signInSchema = z.object({
-  email: z.string().trim().email("Введите корректный email"),
-  password: z.string().min(1, "Введите пароль"),
-});
-
 const registerSchema = z.object({
   name: z.string().trim().min(1, "Введите имя").max(120, "Имя слишком длинное"),
   email: z.string().trim().email("Введите корректный email"),
@@ -34,7 +29,6 @@ const registerSchema = z.object({
 });
 
 // Формы используют типы, выведенные непосредственно из Zod-схем.
-type SignInFormValues = z.infer<typeof signInSchema>;
 type RegisterFormValues = z.infer<typeof registerSchema>;
 
 type AuthMode = "sign-in" | "register";
@@ -74,61 +68,6 @@ function AuthFormShell({
       </div>
       <div className="mt-6">{children}</div>
     </section>
-  );
-}
-
-// Форма входа отправляет данные через сгенерированный TanStack Query-мутатор.
-function SignInForm({ onSuccess }: { onSuccess: () => Promise<void> }) {
-  const mutation = useSignIn();
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<SignInFormValues>({
-    resolver: zodResolver(signInSchema),
-    defaultValues: { email: "", password: "" },
-  });
-
-  const onSubmit = async (values: SignInFormValues) => {
-    // После успешного входа обновляем сессию и связанные запросы.
-    try {
-      await mutation.mutateAsync({ data: values });
-      await onSuccess();
-    } catch {
-      // Ошибка уже доступна в mutation.error и отображается ниже формы.
-    }
-  };
-
-  return (
-    <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
-      <label className="block text-sm font-medium text-slate-700">
-        Email
-        <Input autoComplete="email" className="mt-1" type="email" {...register("email")} />
-        <FieldError message={errors.email?.message} />
-      </label>
-      <label className="block text-sm font-medium text-slate-700">
-        Пароль
-        <Input
-          autoComplete="current-password"
-          className="mt-1"
-          type="password"
-          {...register("password")}
-        />
-        <FieldError message={errors.password?.message} />
-      </label>
-      {mutation.isError ? (
-        <p className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-          Не удалось выполнить вход. Проверьте email и пароль.
-        </p>
-      ) : null}
-      <button
-        className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-semibold text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-60"
-        disabled={isSubmitting || mutation.isPending}
-        type="submit"
-      >
-        {mutation.isPending ? "Выполняем вход…" : "Войти"}
-      </button>
-    </form>
   );
 }
 
@@ -261,7 +200,7 @@ export function AuthPanel() {
   return (
     <AuthFormShell mode={mode} onModeChange={setMode}>
       {mode === "sign-in" ? (
-        <SignInForm onSuccess={refreshAfterAuth} />
+        <LoginForm onSuccess={refreshAfterAuth} />
       ) : (
         <RegisterForm onSuccess={refreshAfterAuth} />
       )}

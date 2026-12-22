@@ -41,6 +41,7 @@
 │   │   ├── generated/       # генерируется Orval; вручную не редактировать
 │   │   ├── app/
 │   │   │   ├── providers/   # глобальные провайдеры приложения
+│   │   │   │   └── [Provider]/ # каждый provider/layout в собственной папке
 │   │   │   ├── routes/      # дерево маршрутов приложения
 │   │   │   └── App.tsx      # общая сборка приложения
 │   │   ├── shared/
@@ -49,6 +50,8 @@
 │   │   │   │   ├── http.ts    # базовый HTTP-клиент
 │   │   │   │   └── [module]/  # стабильные точки входа для API и TanStack Query-хуков
 │   │   │   └── lib/         # общие функции и хуки
+│   │   ├── features/         # пользовательские сценарии и действия
+│   │   │   └── [Feature]/    # feature с публичным index.ts и ui/
 │   │   ├── modules/
 │   │   │   └── [module]/
 │   │   │       ├── shared/  # код, общий только для этого модуля
@@ -101,6 +104,7 @@
 - пользователь `User` с именем, email, необязательным `birthDay` и Argon2id-хэшем в поле `password`;
 - серверные cookie-сессии через таблицу `Session`;
 - регистрация, вход, выход и получение текущего пользователя;
+- отдельная Win95-страница входа по маршруту `/login`;
 - форма входа и регистрации на главной странице;
 - загрузка списка пользователей через `GET /api/users` и отображение карточек на frontend;
 - OpenAPI-контракт и сгенерированные Orval-типы/хуки.
@@ -109,18 +113,113 @@
 
 ### Принципы frontend-структуры
 
-- Глобальных папок `components/` и `features/` нет.
+- Глобальной папки `components/` нет.
 - `src/app/` — корень композиции приложения: здесь находятся глобальные providers, маршруты и `App.tsx`.
 - `src/main.tsx` остаётся тонкой технической точкой запуска и передаёт управление `src/app/`.
 - `src/shared/` содержит только код, действительно общий для всего фронтенда.
+- `src/features/[Feature]/` содержит законченные пользовательские сценарии, например `LoginForm`.
 - Каждый предметный модуль живёт в `src/modules/[module]/`. Его внутренняя реализация остаётся рядом и не разрастается по корню `src/`.
 - `src/pages/` только собирает страницы из частей модулей и не становится местом для бизнес-логики.
 - Новую корневую папку в `src/` добавляем только при явной потребности и отдельно фиксируем её назначение в этом README.
 
+### Правила создания папок и файлов frontend
+
+#### UI-элементы
+
+Каждый общий UI-элемент создаём в собственной PascalCase-папке внутри `src/shared/ui/[kit]`:
+
+```text
+src/shared/ui/windows95/Button/
+├── index.ts
+├── ui/
+│   ├── Button.tsx
+│   └── styled.tsx
+└── stories/
+    └── Button.stories.tsx
+```
+
+- Папка называется так же, как элемент: `Button`, `Paper`, `FormField`.
+- `index.ts` — единственная публичная точка входа; он экспортирует только сам элемент и его публичные типы.
+- `ui/[Component].tsx` содержит API компонента, поведение, native props и forwarding ref.
+- Файлы с JSX имеют расширение `.tsx`, файлы без JSX — `.ts`.
+- `ui/styled.tsx` содержит Emotion styled-элементы и обёртки. Их имена начинаются с `Styled`: `StyledButton`, `StyledButtonIcon`.
+- Внутренние типы, context и вспомогательные функции храним рядом в `ui/`, если они относятся только к этому элементу.
+- `stories/` содержит stories, моки, fixtures и вспомогательные файлы только для Storybook.
+
+#### Features
+
+Feature — это законченный пользовательский сценарий или действие. Feature создаём в отдельной PascalCase-папке внутри `src/features`:
+
+```text
+src/features/LoginForm/
+├── index.ts
+└── ui/
+    ├── LoginForm.tsx
+    └── styled.tsx
+```
+
+- Корневая папка и основной компонент называются одинаково: `LoginForm/LoginForm.tsx`.
+- `index.ts` экспортирует компонент и его публичные типы наружу.
+- В `ui/` лежит весь код, относящийся только к этой feature: компонент, styled-обёртки, локальные типы, схемы и helpers.
+- Feature может использовать `shared`, но `shared` не должен импортировать feature.
+- Страницы собирают feature, но не дублируют её бизнес-логику.
+
+#### Pages
+
+Каждая страница располагается в собственной папке внутри `src/pages`:
+
+```text
+src/pages/login/
+├── page.tsx
+└── ui/
+    └── styled.tsx
+```
+
+- `page.tsx` — композиция страницы и работа с route-level состоянием.
+- Логику пользовательского действия выносим в `features` или `modules`, а не оставляем в `page.tsx`.
+- Локальные styled-обёртки страницы храним в `ui/styled.tsx`.
+- Новый route добавляем в `src/app/routes` и связываем его со страницей.
+
+#### Providers и layouts
+
+Каждый глобальный provider или layout также оформляем как отдельный элемент в собственной папке внутри `src/app/providers`:
+
+```text
+src/app/providers/LayoutProvider/
+├── index.ts
+└── ui/
+    ├── LayoutProvider.tsx
+    ├── layout-context.ts
+    ├── useLayoutContext.ts
+    └── styled.tsx
+```
+
+- `index.ts` экспортирует provider и публичные hooks/types.
+- `ui/[Provider].tsx` содержит сам provider/layout.
+- Context, hooks и styled-файлы, относящиеся к provider, находятся внутри его `ui/`.
+- Глобальные providers подключаются в `AppProviders` или в корневом `App` в зависимости от того, нужен ли им доступ к router context.
+
+#### Стили и тема
+
+- Для styled-компонентов используем Emotion, а не inline `style` и локальные CSS-файлы.
+- Приложение передаёт `windows95Theme` через Emotion `ThemeProvider`.
+- В `styled.tsx` тему читаем из props: `({ theme }) => ({ ... })`.
+- Цвета, размеры, отступы и responsive-значения берём из `theme`, не дублируем hardcoded-значения.
+- Для UI kit не используем prop `style`; варианты и размеры выражаем через готовые props/presets.
+
+#### Именование
+
+- React-компоненты и папки компонентов — `PascalCase`.
+- Файл основного компонента называется так же, как компонент: `LoginForm.tsx`.
+- Styled-компоненты начинаются с `Styled`.
+- React hooks начинаются с `use`: `useLayoutContext.ts`.
+- Context-файлы называем по сущности: `layout-context.ts`.
+- Публичный импорт выполняем через `index.ts`, а внутренние детали не экспортируем без необходимости.
+
 ### UI kit и Storybook
 
 - Общие элементы интерфейса находятся в `frontend/src/shared/ui`.
-- Сейчас Win95 UI kit содержит `Button`, `Paper`, `Input`, `TextArea`, `Radio`, `Checkbox`, `Select`, `CloseButton`, `Header`, `Stack`, `FormField`, `Divider`, `Alert`, `Tabs`, `Link` и `Spinner` в `frontend/src/shared/ui/windows95`.
+- Сейчас Win95 UI kit содержит `Button`, `Paper`, `Input`, `TextArea`, `Radio`, `Checkbox`, `Select`, `CloseButton`, `Header`, `Stack`, `FormField`, `Divider`, `Alert`, `Toaster`, `Tabs`, `Link` и `Spinner` в `frontend/src/shared/ui/windows95`.
 - Stories элементов хранятся в папках `stories/` рядом с соответствующим элементом; там же можно размещать моки и fixtures.
 - Storybook запускается командами `pnpm run sb` и `pnpm run build-sb` из `frontend/`.
 - Подробные правила выбора элементов и их использования находятся в [frontend/docs/layout-rules.md](frontend/docs/layout-rules.md).

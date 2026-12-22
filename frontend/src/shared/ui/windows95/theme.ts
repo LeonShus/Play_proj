@@ -157,6 +157,9 @@ export const windows95Theme = {
     formFieldErrorIconSize: "16px",
     formFieldErrorIconFontSize: "12px",
     formFieldErrorIconMarginTop: "1px",
+    toastMaxWidth: "360px",
+    toastViewportInset: "24px",
+    toastZIndex: 1000,
     spinnerTrackWidth: {
       sm: "96px",
       md: "144px",
@@ -244,9 +247,12 @@ export const windows95Theme = {
         md: "20px",
         lg: "24px",
       },
+      toastViewportInset: "16px",
     },
   },
   media: {
     mobile: "(pointer: coarse), (max-width: 640px)",
   },
 } as const;
+
+export type Windows95Theme = typeof windows95Theme;

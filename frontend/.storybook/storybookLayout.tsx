@@ -1,9 +1,10 @@
+import { ThemeProvider } from "@emotion/react";
 import styled from "@emotion/styled";
 import type { JSX } from "react";
 
 import { windows95Theme } from "../src/shared/ui/windows95/theme";
 
-const StorybookLayoutSurface = styled("div")({
+const StorybookLayoutSurface = styled("div")(({ theme }) => ({
   position: "absolute",
   inset: 0,
   width: "100%",
@@ -13,14 +14,14 @@ const StorybookLayoutSurface = styled("div")({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  padding: windows95Theme.metrics.mobile.paperPadding.md,
-  background: windows95Theme.colors.desktop,
-  color: windows95Theme.colors.buttonText,
-  fontFamily: windows95Theme.typography.fontFamily,
-  fontSize: windows95Theme.typography.fontSize,
-  lineHeight: windows95Theme.typography.lineHeight,
+  padding: theme.metrics.mobile.paperPadding.md,
+  background: theme.colors.desktop,
+  color: theme.colors.buttonText,
+  fontFamily: theme.typography.fontFamily,
+  fontSize: theme.typography.fontSize,
+  lineHeight: theme.typography.lineHeight,
   overflow: "auto",
-});
+}));
 
 const StorybookLayoutContent = styled("div")({
   width: "100%",
@@ -31,10 +32,12 @@ const StorybookLayoutContent = styled("div")({
 
 export function storybookLayout(Story: () => JSX.Element) {
   return (
-    <StorybookLayoutSurface>
-      <StorybookLayoutContent>
-        <Story />
-      </StorybookLayoutContent>
-    </StorybookLayoutSurface>
+    <ThemeProvider theme={windows95Theme}>
+      <StorybookLayoutSurface>
+        <StorybookLayoutContent>
+          <Story />
+        </StorybookLayoutContent>
+      </StorybookLayoutSurface>
+    </ThemeProvider>
   );
 }
