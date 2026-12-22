@@ -17,3 +17,6 @@ coverage/
 # Logs and OS files
 *.log
 .DS_Store
+
+# Local UI kit roadmap
+/windows95-ui-plan.md
