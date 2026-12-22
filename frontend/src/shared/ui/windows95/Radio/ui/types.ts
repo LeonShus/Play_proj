@@ -27,6 +27,6 @@ export type RadioGroupProps = Omit<HTMLAttributes<HTMLDivElement>, "style"> &
 export type RadioGroupContextValue = {
   disabled?: boolean;
   name?: string;
-  onChange: (event: RadioChangeEvent, value: RadioValue) => void;
-  value?: RadioValue;
+  onChange: (event: RadioChangeEvent, value: string) => void;
+  value?: string;
 };

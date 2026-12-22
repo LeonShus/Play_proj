@@ -46,7 +46,7 @@ export const StyledButton = styled("button", {
     background: windows95Theme.colors.buttonFace,
   },
   "&:focus-visible": {
-    outline: `1px dotted ${windows95Theme.colors.darkShadow}`,
+    outline: `${windows95Theme.metrics.focusOutlineWidth} dotted ${windows95Theme.colors.darkShadow}`,
     outlineOffset: `-${windows95Theme.metrics.focusInset}`,
   },
   "&:active:not(:disabled), &[data-state='pressed']": {
@@ -77,8 +77,5 @@ export const StyledButton = styled("button", {
         : windows95Theme.metrics.mobile.buttonPaddingInline,
     fontSize: windows95Theme.typography.mobile.fontSize,
     lineHeight: windows95Theme.typography.mobile.lineHeight,
-  },
-  "@media (forced-colors: active)": {
-    forcedColorAdjust: "none",
   },
 }));

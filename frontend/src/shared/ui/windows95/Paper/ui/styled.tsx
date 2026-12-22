@@ -46,8 +46,4 @@ export const StyledPaper = styled("div", {
     fontSize: windows95Theme.typography.mobile.fontSize,
     lineHeight: windows95Theme.typography.mobile.lineHeight,
   },
-
-  "@media (forced-colors: active)": {
-    forcedColorAdjust: "none",
-  },
 }));

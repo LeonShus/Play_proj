@@ -30,20 +30,13 @@ const defaultIcons: Record<AlertVariant, string> = {
 };
 
 export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
-  {
-    children,
-    closeLabel = "Close alert",
-    icon,
-    onClose,
-    role = "alert",
-    title,
-    variant = "info",
-    ...props
-  },
+  { children, closeLabel = "Close alert", icon, onClose, role, title, variant = "info", ...props },
   ref,
 ) {
+  const alertRole = role ?? (variant === "error" || variant === "warning" ? "alert" : "status");
+
   return (
-    <StyledAlert {...props} ref={ref} role={role} variant={variant}>
+    <StyledAlert {...props} ref={ref} role={alertRole} variant={variant}>
       <StyledAlertIcon aria-hidden="true" variant={variant}>
         {icon ?? defaultIcons[variant]}
       </StyledAlertIcon>

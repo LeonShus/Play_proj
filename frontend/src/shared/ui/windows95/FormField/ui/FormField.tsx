@@ -35,10 +35,12 @@ export const FormField = forwardRef<HTMLDivElement, FormFieldProps>(function For
   const baseId = controlId ?? children.props.id ?? `windows95-form-field-${generatedId}`;
   const hintId = `${baseId}-hint`;
   const errorId = `${baseId}-error`;
+  const hasHint = hint !== undefined && hint !== null && hint !== false && hint !== "";
+  const hasLabel = label !== undefined && label !== null && label !== false && label !== "";
   const hasError = error !== undefined && error !== null && error !== false;
   const describedBy = [
     children.props["aria-describedby"],
-    hint ? hintId : undefined,
+    hasHint ? hintId : undefined,
     hasError ? errorId : undefined,
   ]
     .filter(Boolean)
@@ -53,7 +55,7 @@ export const FormField = forwardRef<HTMLDivElement, FormFieldProps>(function For
 
   return (
     <StyledFormField {...props} data-invalid={hasError || undefined} ref={ref}>
-      {label !== undefined ? (
+      {hasLabel ? (
         <StyledFormFieldLabel htmlFor={baseId}>
           {label}
           {required ? (
@@ -62,7 +64,7 @@ export const FormField = forwardRef<HTMLDivElement, FormFieldProps>(function For
         </StyledFormFieldLabel>
       ) : null}
       {control}
-      {hint ? <StyledFormFieldHint id={hintId}>{hint}</StyledFormFieldHint> : null}
+      {hasHint ? <StyledFormFieldHint id={hintId}>{hint}</StyledFormFieldHint> : null}
       {hasError ? (
         <StyledFormFieldError id={errorId} role="alert">
           <StyledFormFieldErrorIcon aria-hidden="true">!</StyledFormFieldErrorIcon>

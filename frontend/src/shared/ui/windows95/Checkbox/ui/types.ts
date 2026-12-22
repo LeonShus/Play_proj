@@ -20,13 +20,13 @@ export type CheckboxGroupProps = Omit<HTMLAttributes<HTMLDivElement>, "onChange"
     defaultValue?: CheckboxValue[];
     disabled?: boolean;
     name?: string;
-    onChange?: (values: CheckboxValue[]) => void;
+    onChange?: (values: string[]) => void;
     value?: CheckboxValue[];
   };
 
 export type CheckboxGroupContextValue = {
   disabled?: boolean;
   name?: string;
-  onChange: (value: CheckboxValue, checked: boolean) => void;
-  value: CheckboxValue[];
+  onChange: (value: string, checked: boolean) => void;
+  value: string[];
 };

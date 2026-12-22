@@ -12,12 +12,17 @@ export const Radio = Object.assign(
     ref,
   ) {
     const group = useContext(RadioGroupContext);
-    const isChecked = group ? String(group.value) === String(value) : checked;
+    const normalizedValue = value === undefined ? undefined : String(value);
+    const isChecked = group
+      ? normalizedValue !== undefined && group.value === normalizedValue
+      : checked;
     const isDisabled = disabled || group?.disabled;
 
     const handleChange = (event: RadioChangeEvent) => {
       onChange?.(event);
-      group?.onChange(event, value ?? event.target.value);
+      if (group && normalizedValue !== undefined) {
+        group.onChange(event, normalizedValue);
+      }
     };
 
     return (
@@ -31,7 +36,7 @@ export const Radio = Object.assign(
           onChange={handleChange}
           ref={ref}
           type="radio"
-          value={value}
+          value={normalizedValue}
         />
         {children}
       </StyledRadioLabel>

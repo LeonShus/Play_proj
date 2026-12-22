@@ -36,7 +36,7 @@ export const StyledAlert = styled("div", {
 
   ...(variant
     ? {
-        borderInlineStart: `3px solid ${windows95Theme.colors.alert[variant].accent}`,
+        borderInlineStart: `${windows95Theme.metrics.alertAccentWidth} solid ${windows95Theme.colors.alert[variant].accent}`,
       }
     : {}),
 
@@ -45,10 +45,6 @@ export const StyledAlert = styled("div", {
     padding: windows95Theme.metrics.mobile.paperPadding.md,
     fontSize: windows95Theme.typography.mobile.fontSize,
     lineHeight: windows95Theme.typography.mobile.lineHeight,
-  },
-
-  "@media (forced-colors: active)": {
-    forcedColorAdjust: "none",
   },
 }));
 
@@ -65,19 +61,19 @@ export const StyledAlertIcon = styled("span", {
     alignItems: "center",
     justifyContent: "center",
     boxSizing: "border-box",
-    border: `1px solid ${windows95Theme.colors.darkShadow}`,
+    border: `${windows95Theme.metrics.paperBorderWidth} solid ${windows95Theme.colors.darkShadow}`,
     background: alertColors.iconBackground,
     boxShadow: `inset 1px 1px 0 ${windows95Theme.colors.highlight}, inset -1px -1px 0 ${windows95Theme.colors.shadow}`,
     color: alertColors.iconText,
     fontFamily: windows95Theme.typography.fontFamily,
-    fontSize: "20px",
+    fontSize: windows95Theme.metrics.alertIconFontSize,
     fontWeight: "bold",
     lineHeight: 1,
 
     [`@media ${windows95Theme.media.mobile}`]: {
       width: windows95Theme.metrics.mobile.alertIconSize,
       height: windows95Theme.metrics.mobile.alertIconSize,
-      fontSize: "24px",
+      fontSize: windows95Theme.metrics.mobile.alertIconFontSize,
     },
   };
 });

@@ -11,7 +11,7 @@ export const StyledCloseButton = styled("button")({
   justifyContent: "center",
   flex: "0 0 auto",
   padding: 0,
-  border: `1px solid ${windows95Theme.colors.darkShadow}`,
+  border: `${windows95Theme.metrics.buttonBorderWidth} solid ${windows95Theme.colors.darkShadow}`,
   borderTopColor: windows95Theme.colors.highlight,
   borderRightColor: windows95Theme.colors.darkShadow,
   borderBottomColor: windows95Theme.colors.darkShadow,
@@ -36,7 +36,7 @@ export const StyledCloseButton = styled("button")({
     transform: "translateY(-1px)",
   },
   "&:focus-visible": {
-    outline: `1px dotted ${windows95Theme.colors.darkShadow}`,
+    outline: `${windows95Theme.metrics.focusOutlineWidth} dotted ${windows95Theme.colors.darkShadow}`,
     outlineOffset: `-${windows95Theme.metrics.focusInset}`,
   },
   "&:active:not(:disabled)": {
@@ -56,8 +56,5 @@ export const StyledCloseButton = styled("button")({
     width: windows95Theme.metrics.mobile.closeButtonSize,
     height: windows95Theme.metrics.mobile.closeButtonSize,
     fontSize: windows95Theme.metrics.mobile.closeButtonGlyphSize,
-  },
-  "@media (forced-colors: active)": {
-    forcedColorAdjust: "none",
   },
 });

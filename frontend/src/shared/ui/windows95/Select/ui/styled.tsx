@@ -67,7 +67,7 @@ export const StyledSelectTrigger = styled("button", {
     right: 0,
     bottom: 0,
     width: windows95Theme.metrics.selectArrowWidth,
-    border: `1px solid ${windows95Theme.colors.darkShadow}`,
+    border: `${windows95Theme.metrics.inputBorderWidth} solid ${windows95Theme.colors.darkShadow}`,
     borderTopColor: windows95Theme.colors.highlight,
     borderRightColor: windows95Theme.colors.darkShadow,
     borderBottomColor: windows95Theme.colors.darkShadow,
@@ -79,18 +79,24 @@ export const StyledSelectTrigger = styled("button", {
   "&::after": {
     position: "absolute",
     top: "50%",
-    right: "6px",
+    right: windows95Theme.metrics.selectArrowRight,
     width: 0,
     height: 0,
-    borderTop: `4px solid ${windows95Theme.colors.darkShadow}`,
-    borderRight: "3px solid transparent",
-    borderLeft: "3px solid transparent",
+    borderTop: `${windows95Theme.metrics.selectArrowTriangle.top} solid ${windows95Theme.colors.darkShadow}`,
+    borderRight: `${windows95Theme.metrics.selectArrowTriangle.horizontal} solid transparent`,
+    borderLeft: `${windows95Theme.metrics.selectArrowTriangle.horizontal} solid transparent`,
     content: '""',
     transform: "translateY(-25%)",
   },
   "&:focus-visible": {
-    outline: `1px dotted ${invalid ? windows95Theme.colors.error : windows95Theme.colors.darkShadow}`,
-    outlineOffset: "-3px",
+    outline: `${windows95Theme.metrics.focusOutlineWidth} dotted ${invalid ? windows95Theme.colors.error : windows95Theme.colors.darkShadow}`,
+    outlineOffset: windows95Theme.metrics.focusOutlineOffset.input,
+  },
+  "&[aria-invalid='true']": {
+    boxShadow: `inset 1px 1px 0 ${windows95Theme.colors.error}, inset -1px -1px 0 ${windows95Theme.colors.errorHighlight}`,
+  },
+  "&[aria-invalid='true']:focus-visible": {
+    outlineColor: windows95Theme.colors.error,
   },
   "&[aria-expanded='true']::before": {
     borderTopColor: windows95Theme.colors.darkShadow,
@@ -120,13 +126,10 @@ export const StyledSelectTrigger = styled("button", {
     },
     "&::after": {
       right: windows95Theme.metrics.mobile.selectArrowInset,
-      borderTopWidth: "5px",
-      borderRightWidth: "4px",
-      borderLeftWidth: "4px",
+      borderTopWidth: windows95Theme.metrics.selectMobileArrowTriangle.top,
+      borderRightWidth: windows95Theme.metrics.selectMobileArrowTriangle.horizontal,
+      borderLeftWidth: windows95Theme.metrics.selectMobileArrowTriangle.horizontal,
     },
-  },
-  "@media (forced-colors: active)": {
-    forcedColorAdjust: "none",
   },
 }));
 
@@ -146,7 +149,7 @@ export const StyledSelectDropdown = styled("div")({
   zIndex: 10,
   maxHeight: windows95Theme.metrics.selectDropdownMaxHeight,
   overflowY: "auto",
-  border: `1px solid ${windows95Theme.colors.darkShadow}`,
+  border: `${windows95Theme.metrics.inputBorderWidth} solid ${windows95Theme.colors.darkShadow}`,
   borderTopColor: windows95Theme.colors.darkShadow,
   borderRightColor: windows95Theme.colors.highlight,
   borderBottomColor: windows95Theme.colors.highlight,
@@ -165,7 +168,7 @@ export const StyledSelectDropdown = styled("div")({
     boxShadow: `inset 1px 1px 0 ${windows95Theme.colors.shadow}, inset -1px -1px 0 ${windows95Theme.colors.light}`,
   },
   "&::-webkit-scrollbar-thumb": {
-    border: `1px solid ${windows95Theme.colors.darkShadow}`,
+    border: `${windows95Theme.metrics.inputBorderWidth} solid ${windows95Theme.colors.darkShadow}`,
     borderTopColor: windows95Theme.colors.highlight,
     borderLeftColor: windows95Theme.colors.highlight,
     background: windows95Theme.colors.buttonFace,
@@ -221,5 +224,13 @@ export const StyledSelectEmpty = styled("div")({
 });
 
 export const StyledSelectHiddenInput = styled("input")({
-  display: "none",
+  position: "absolute",
+  width: "1px",
+  height: "1px",
+  padding: 0,
+  margin: "-1px",
+  overflow: "hidden",
+  clip: "rect(0 0 0 0)",
+  whiteSpace: "nowrap",
+  border: 0,
 });

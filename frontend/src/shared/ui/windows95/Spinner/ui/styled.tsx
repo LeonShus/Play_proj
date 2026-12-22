@@ -45,8 +45,8 @@ export const StyledSpinnerTrack = styled("span", {
   flex: "0 1 auto",
   gap: windows95Theme.metrics.spinnerSegmentGap,
   boxSizing: "border-box",
-  padding: "2px",
-  border: `1px solid ${windows95Theme.colors.darkShadow}`,
+  padding: windows95Theme.metrics.spinnerPadding,
+  border: `${windows95Theme.metrics.inputBorderWidth} solid ${windows95Theme.colors.darkShadow}`,
   borderTopColor: windows95Theme.colors.darkShadow,
   borderRightColor: windows95Theme.colors.highlight,
   borderBottomColor: windows95Theme.colors.highlight,
@@ -67,8 +67,8 @@ export const StyledSpinnerSegment = styled("span", {
   minWidth: 0,
   flex: "1 1 0",
   background: windows95Theme.colors.shadow,
-  animation: "windows95-spinner-segment 1.2s steps(1, end) infinite",
-  animationDelay: `${index * 0.15}s`,
+  animation: `windows95-spinner-segment ${windows95Theme.metrics.spinnerAnimationDuration} steps(1, end) infinite`,
+  animationDelay: `${index * windows95Theme.metrics.spinnerAnimationDelay}s`,
 
   "@keyframes windows95-spinner-segment": {
     "0%, 100%": {
@@ -80,9 +80,6 @@ export const StyledSpinnerSegment = styled("span", {
   },
   "@media (prefers-reduced-motion: reduce)": {
     animation: "none",
-  },
-  "@media (forced-colors: active)": {
-    forcedColorAdjust: "none",
   },
 }));
 

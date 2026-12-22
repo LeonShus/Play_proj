@@ -53,7 +53,7 @@ export const StyledCheckboxInput = styled("input")({
   flex: "0 0 auto",
   margin: 0,
   placeContent: "center",
-  border: `1px solid ${windows95Theme.colors.darkShadow}`,
+  border: `${windows95Theme.metrics.inputBorderWidth} solid ${windows95Theme.colors.darkShadow}`,
   borderRadius: 0,
   background: windows95Theme.colors.buttonFace,
   boxShadow: `inset 1px 1px 0 ${windows95Theme.colors.shadow}, inset -1px -1px 0 ${windows95Theme.colors.light}`,
@@ -63,7 +63,7 @@ export const StyledCheckboxInput = styled("input")({
     width: windows95Theme.metrics.checkboxMarkWidth,
     height: windows95Theme.metrics.checkboxMarkHeight,
     border: `solid ${windows95Theme.colors.darkShadow}`,
-    borderWidth: "0 2px 2px 0",
+    borderWidth: `0 ${windows95Theme.metrics.checkboxMarkBorderWidth} ${windows95Theme.metrics.checkboxMarkBorderWidth} 0`,
     content: '""',
     transform: "rotate(45deg) scale(0)",
     transformOrigin: "center",
@@ -72,8 +72,8 @@ export const StyledCheckboxInput = styled("input")({
     transform: "rotate(45deg) scale(1)",
   },
   "&:focus-visible": {
-    outline: `1px dotted ${windows95Theme.colors.darkShadow}`,
-    outlineOffset: "2px",
+    outline: `${windows95Theme.metrics.focusOutlineWidth} dotted ${windows95Theme.colors.darkShadow}`,
+    outlineOffset: windows95Theme.metrics.checkboxFocusOutlineOffset,
   },
   "&:disabled": {
     background: windows95Theme.colors.light,
@@ -90,8 +90,5 @@ export const StyledCheckboxInput = styled("input")({
       width: windows95Theme.metrics.mobile.checkboxMarkWidth,
       height: windows95Theme.metrics.mobile.checkboxMarkHeight,
     },
-  },
-  "@media (forced-colors: active)": {
-    forcedColorAdjust: "none",
   },
 });

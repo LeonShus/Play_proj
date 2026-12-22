@@ -11,15 +11,16 @@ export const Checkbox = Object.assign(
     ref,
   ) {
     const group = useContext(CheckboxGroupContext);
+    const normalizedValue = value === undefined ? undefined : String(value);
     const isChecked = group
-      ? group.value.some((currentValue) => String(currentValue) === String(value))
+      ? normalizedValue !== undefined && group.value.includes(normalizedValue)
       : checked;
     const isDisabled = disabled || group?.disabled;
 
     const handleChange = (event: CheckboxChangeEvent) => {
       onChange?.(event);
-      if (group && value !== undefined) {
-        group.onChange(value, event.target.checked);
+      if (group && normalizedValue !== undefined) {
+        group.onChange(normalizedValue, event.target.checked);
       }
     };
 
@@ -34,7 +35,7 @@ export const Checkbox = Object.assign(
           onChange={handleChange}
           ref={ref}
           type="checkbox"
-          value={value}
+          value={normalizedValue}
         />
         {children}
       </StyledCheckboxLabel>

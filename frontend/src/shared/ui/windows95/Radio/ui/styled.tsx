@@ -53,7 +53,7 @@ export const StyledRadioInput = styled("input")({
   flex: "0 0 auto",
   margin: 0,
   placeContent: "center",
-  border: `1px solid ${windows95Theme.colors.darkShadow}`,
+  border: `${windows95Theme.metrics.inputBorderWidth} solid ${windows95Theme.colors.darkShadow}`,
   borderRadius: "50%",
   background: windows95Theme.colors.buttonFace,
   boxShadow: `inset 1px 1px 0 ${windows95Theme.colors.shadow}, inset -1px -1px 0 ${windows95Theme.colors.light}`,
@@ -71,8 +71,8 @@ export const StyledRadioInput = styled("input")({
     transform: "scale(1)",
   },
   "&:focus-visible": {
-    outline: `1px dotted ${windows95Theme.colors.darkShadow}`,
-    outlineOffset: "2px",
+    outline: `${windows95Theme.metrics.focusOutlineWidth} dotted ${windows95Theme.colors.darkShadow}`,
+    outlineOffset: windows95Theme.metrics.radioFocusOutlineOffset,
   },
   "&:disabled": {
     background: windows95Theme.colors.light,
@@ -89,8 +89,5 @@ export const StyledRadioInput = styled("input")({
       width: windows95Theme.metrics.mobile.radioDotSize,
       height: windows95Theme.metrics.mobile.radioDotSize,
     },
-  },
-  "@media (forced-colors: active)": {
-    forcedColorAdjust: "none",
   },
 });

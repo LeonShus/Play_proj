@@ -8,7 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
-import type { FocusEvent, KeyboardEvent } from "react";
+import type { FocusEvent, FormEvent, KeyboardEvent } from "react";
 
 import { Dropdown } from "./Dropdown";
 import {
@@ -49,6 +49,8 @@ function findInitialOptionIndex(options: readonly SelectOption[], value: SelectV
 
   return findEnabledOptionIndex(options, 0, 1);
 }
+
+function handleHiddenInputChange() {}
 
 export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select(
   {
@@ -142,6 +144,11 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
       options.findIndex((currentOption) => isSameValue(currentOption.value, option.value)),
     );
     setOpenState(false);
+    triggerRef.current?.focus();
+  };
+
+  const handleHiddenInputInvalid = (event: FormEvent<HTMLInputElement>) => {
+    event.preventDefault();
     triggerRef.current?.focus();
   };
 
@@ -247,14 +254,15 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
           selectedValue={selectedValue}
         />
       ) : null}
-      {name ? (
+      {name || required ? (
         <StyledSelectHiddenInput
           aria-hidden="true"
           name={name}
-          readOnly
+          onChange={handleHiddenInputChange}
+          onInvalid={handleHiddenInputInvalid}
           required={required}
           tabIndex={-1}
-          type="hidden"
+          type="text"
           value={selectedValue ?? ""}
         />
       ) : null}

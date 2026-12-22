@@ -30,8 +30,8 @@ export const StyledDivider = styled("div", {
           width: thickness,
           minHeight: "0",
           marginInline: spacingValue,
-          borderLeft: `1px solid ${darkColor}`,
-          borderRight: `1px solid ${lightColor}`,
+          borderLeft: `${windows95Theme.metrics.dividerLineWidth} solid ${darkColor}`,
+          borderRight: `${windows95Theme.metrics.dividerLineWidth} solid ${lightColor}`,
           background: size === "thick" ? windows95Theme.colors.shadow : "transparent",
         }
       : {
@@ -39,17 +39,14 @@ export const StyledDivider = styled("div", {
           height: thickness,
           minWidth: "0",
           marginBlock: spacingValue,
-          borderTop: `1px solid ${darkColor}`,
-          borderBottom: `1px solid ${lightColor}`,
+          borderTop: `${windows95Theme.metrics.dividerLineWidth} solid ${darkColor}`,
+          borderBottom: `${windows95Theme.metrics.dividerLineWidth} solid ${lightColor}`,
           background: size === "thick" ? windows95Theme.colors.shadow : "transparent",
         }),
     [`@media ${windows95Theme.media.mobile}`]: {
       ...(isVertical
         ? { marginInline: windows95Theme.metrics.mobile.dividerSpacing[spacing] }
         : { marginBlock: windows95Theme.metrics.mobile.dividerSpacing[spacing] }),
-    },
-    "@media (forced-colors: active)": {
-      forcedColorAdjust: "none",
     },
   };
 });

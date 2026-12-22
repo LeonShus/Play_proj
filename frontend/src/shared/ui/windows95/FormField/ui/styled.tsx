@@ -52,16 +52,16 @@ export const StyledFormFieldError = styled("div")({
 
 export const StyledFormFieldErrorIcon = styled("span")({
   display: "inline-flex",
-  width: "16px",
-  height: "16px",
-  flex: "0 0 16px",
+  width: windows95Theme.metrics.formFieldErrorIconSize,
+  height: windows95Theme.metrics.formFieldErrorIconSize,
+  flex: `0 0 ${windows95Theme.metrics.formFieldErrorIconSize}`,
   alignItems: "center",
   justifyContent: "center",
-  marginTop: "1px",
+  marginTop: windows95Theme.metrics.formFieldErrorIconMarginTop,
   background: windows95Theme.colors.error,
   color: windows95Theme.colors.highlight,
   fontFamily: windows95Theme.typography.fontFamily,
-  fontSize: "12px",
+  fontSize: windows95Theme.metrics.formFieldErrorIconFontSize,
   fontWeight: 700,
   lineHeight: 1,
 });

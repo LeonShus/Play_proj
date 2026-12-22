@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 
 import { RadioGroupContext } from "./context";
 import { StyledRadioGroup } from "./styled";
-import type { RadioGroupContextValue, RadioGroupProps, RadioValue } from "./types";
+import type { RadioGroupContextValue, RadioGroupProps } from "./types";
 
 export function RadioGroup({
   children,
@@ -14,8 +14,10 @@ export function RadioGroup({
   value,
   ...props
 }: RadioGroupProps) {
-  const [uncontrolledValue, setUncontrolledValue] = useState<RadioValue | undefined>(defaultValue);
-  const selectedValue = value ?? uncontrolledValue;
+  const [uncontrolledValue, setUncontrolledValue] = useState<string | undefined>(() =>
+    defaultValue === undefined ? undefined : String(defaultValue),
+  );
+  const selectedValue = value === undefined ? uncontrolledValue : String(value);
   const contextValue = useMemo<RadioGroupContextValue>(
     () => ({
       disabled,
@@ -33,7 +35,12 @@ export function RadioGroup({
 
   return (
     <RadioGroupContext.Provider value={contextValue}>
-      <StyledRadioGroup {...props} aria-label={props["aria-label"]} orientation={orientation}>
+      <StyledRadioGroup
+        {...props}
+        aria-label={props["aria-label"]}
+        orientation={orientation}
+        role="radiogroup"
+      >
         {children}
       </StyledRadioGroup>
     </RadioGroupContext.Provider>

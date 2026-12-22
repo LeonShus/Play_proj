@@ -22,11 +22,13 @@ export const Spinner = forwardRef<HTMLDivElement, SpinnerProps>(function Spinner
   { "aria-label": ariaLabel, label, labelPosition = "inline", size = "md", ...props },
   ref,
 ) {
+  const hasLabel = label !== undefined && label !== null && label !== false && label !== "";
+
   return (
     <StyledSpinner
       {...props}
       aria-busy="true"
-      aria-label={ariaLabel ?? (label ? undefined : "Loading")}
+      aria-label={ariaLabel ?? (hasLabel ? undefined : "Loading")}
       labelPosition={labelPosition}
       ref={ref}
       role="status"
@@ -36,7 +38,7 @@ export const Spinner = forwardRef<HTMLDivElement, SpinnerProps>(function Spinner
           <StyledSpinnerSegment index={index} key={index} />
         ))}
       </StyledSpinnerTrack>
-      {label ? <StyledSpinnerLabel>{label}</StyledSpinnerLabel> : null}
+      {hasLabel ? <StyledSpinnerLabel>{label}</StyledSpinnerLabel> : null}
     </StyledSpinner>
   );
 });

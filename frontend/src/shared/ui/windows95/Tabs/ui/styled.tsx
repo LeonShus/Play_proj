@@ -43,19 +43,22 @@ export const StyledTabsList = styled("div", {
   alignItems: orientation === "vertical" ? "stretch" : "flex-end",
   overflowX: orientation === "horizontal" ? "auto" : "hidden",
   overflowY: orientation === "vertical" ? "auto" : "hidden",
-  padding: "4px 4px 0",
+  padding: windows95Theme.metrics.tabsListPadding,
   background: windows95Theme.colors.buttonFace,
   scrollbarColor: `${windows95Theme.colors.shadow} ${windows95Theme.colors.buttonFace}`,
 
   ...(orientation === "vertical"
     ? {
         width: "auto",
-        padding: "4px 0 4px 4px",
+        padding: windows95Theme.metrics.tabsListVerticalPadding,
       }
     : {}),
 
   [`@media ${windows95Theme.media.mobile}`]: {
-    padding: orientation === "vertical" ? "4px 0 4px 4px" : "4px 4px 0",
+    padding:
+      orientation === "vertical"
+        ? windows95Theme.metrics.mobile.tabsListVerticalPadding
+        : windows95Theme.metrics.mobile.tabsListPadding,
   },
 }));
 
@@ -94,7 +97,7 @@ export const StyledTabsTab = styled("button", {
     background: windows95Theme.colors.buttonFace,
   },
   "&:focus-visible": {
-    outline: `1px dotted ${windows95Theme.colors.darkShadow}`,
+    outline: `${windows95Theme.metrics.focusOutlineWidth} dotted ${windows95Theme.colors.darkShadow}`,
     outlineOffset: `-${windows95Theme.metrics.focusInset}`,
   },
   "&:active:not(:disabled)": {
@@ -113,9 +116,6 @@ export const StyledTabsTab = styled("button", {
     minWidth: windows95Theme.metrics.mobile.tabsTabMinWidth,
     height: windows95Theme.metrics.mobile.tabsTabHeight,
     paddingInline: windows95Theme.metrics.mobile.tabsTabPaddingInline,
-  },
-  "@media (forced-colors: active)": {
-    forcedColorAdjust: "none",
   },
 }));
 
@@ -140,13 +140,10 @@ export const StyledTabsPanel = styled("div")({
   },
 
   "&:focus-visible": {
-    outline: `1px dotted ${windows95Theme.colors.darkShadow}`,
+    outline: `${windows95Theme.metrics.focusOutlineWidth} dotted ${windows95Theme.colors.darkShadow}`,
     outlineOffset: `-${windows95Theme.metrics.focusInset}`,
   },
   [`@media ${windows95Theme.media.mobile}`]: {
     padding: windows95Theme.metrics.mobile.paperPadding.md,
-  },
-  "@media (forced-colors: active)": {
-    forcedColorAdjust: "none",
   },
 });

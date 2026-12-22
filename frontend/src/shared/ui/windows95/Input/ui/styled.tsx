@@ -36,8 +36,14 @@ export const StyledInput = styled("input", {
   transition: "none",
 
   "&:focus": {
-    outline: `1px dotted ${invalid ? windows95Theme.colors.error : windows95Theme.colors.darkShadow}`,
-    outlineOffset: "-3px",
+    outline: `${windows95Theme.metrics.focusOutlineWidth} dotted ${invalid ? windows95Theme.colors.error : windows95Theme.colors.darkShadow}`,
+    outlineOffset: windows95Theme.metrics.focusOutlineOffset.input,
+  },
+  "&[aria-invalid='true']": {
+    boxShadow: `inset 1px 1px 0 ${windows95Theme.colors.error}, inset -1px -1px 0 ${windows95Theme.colors.errorHighlight}`,
+  },
+  "&[aria-invalid='true']:focus": {
+    outlineColor: windows95Theme.colors.error,
   },
   "&:disabled": {
     background: windows95Theme.colors.light,
@@ -56,8 +62,5 @@ export const StyledInput = styled("input", {
     paddingInline: windows95Theme.metrics.mobile.inputPaddingInline,
     fontSize: windows95Theme.typography.mobile.fontSize,
     lineHeight: windows95Theme.typography.mobile.lineHeight,
-  },
-  "@media (forced-colors: active)": {
-    forcedColorAdjust: "none",
   },
 }));

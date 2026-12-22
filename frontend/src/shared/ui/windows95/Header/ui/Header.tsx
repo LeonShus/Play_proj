@@ -15,7 +15,9 @@ export const Header = forwardRef<HTMLDivElement, HeaderProps>(function Header(
 ) {
   return (
     <StyledHeader {...props} ref={ref}>
-      <StyledHeaderTitle>{title}</StyledHeaderTitle>
+      <StyledHeaderTitle aria-level={2} role="heading">
+        {title}
+      </StyledHeaderTitle>
       {onClose ? (
         <StyledHeaderControls>
           <CloseButton onClick={onClose} />

@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 
 import { CheckboxGroupContext } from "./context";
 import { StyledCheckboxGroup } from "./styled";
-import type { CheckboxGroupContextValue, CheckboxGroupProps, CheckboxValue } from "./types";
+import type { CheckboxGroupContextValue, CheckboxGroupProps } from "./types";
 
 export function CheckboxGroup({
   children,
@@ -14,18 +14,20 @@ export function CheckboxGroup({
   value,
   ...props
 }: CheckboxGroupProps) {
-  const [uncontrolledValue, setUncontrolledValue] = useState<CheckboxValue[]>(defaultValue ?? []);
-  const selectedValues = value ?? uncontrolledValue;
+  const [uncontrolledValue, setUncontrolledValue] = useState<string[]>(() =>
+    (defaultValue ?? []).map(String),
+  );
+  const selectedValues = value === undefined ? uncontrolledValue : value.map(String);
   const contextValue = useMemo<CheckboxGroupContextValue>(
     () => ({
       disabled,
       name,
       onChange: (nextValue, checked) => {
         const nextValues = checked
-          ? selectedValues.some((currentValue) => String(currentValue) === String(nextValue))
+          ? selectedValues.includes(nextValue)
             ? selectedValues
             : [...selectedValues, nextValue]
-          : selectedValues.filter((currentValue) => String(currentValue) !== String(nextValue));
+          : selectedValues.filter((currentValue) => currentValue !== nextValue);
 
         if (value === undefined) {
           setUncontrolledValue(nextValues);
@@ -39,7 +41,12 @@ export function CheckboxGroup({
 
   return (
     <CheckboxGroupContext.Provider value={contextValue}>
-      <StyledCheckboxGroup {...props} aria-label={props["aria-label"]} orientation={orientation}>
+      <StyledCheckboxGroup
+        {...props}
+        aria-label={props["aria-label"]}
+        orientation={orientation}
+        role="group"
+      >
         {children}
       </StyledCheckboxGroup>
     </CheckboxGroupContext.Provider>
