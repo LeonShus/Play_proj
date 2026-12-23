@@ -29,10 +29,11 @@ release. Add a tool name to select part of the graph. For example, run
 ## Frontend structure
 
 - The frontend uses a custom FSD structure. There is no global `components/` folder.
+- Product-specific code is grouped under `src/modules/<module-name>/` so a module can later be extracted independently.
 - `src/app/` contains application composition: `App.tsx`, providers, layouts, and routes.
 - `src/shared/` contains code that is genuinely shared across the frontend: UI kit, API entry points, and common libraries.
 - `src/features/[Feature]/` contains a complete user action or scenario, such as `LoginForm`.
-- `src/modules/[module]/` contains domain modules and module-local `shared`, `entity`, and `widget` code.
+- `src/modules/[module]/` contains domain modules and module-local `shared`, `entities`, and `widgets` code.
 - `src/pages/[page]/` only composes a page and route-level state. Business logic belongs in a feature or module.
 - A new root-level folder under `src/` requires an explicit reason and must be documented in the root README.
 
@@ -61,6 +62,14 @@ release. Add a tool name to select part of the graph. For example, run
 - `page.tsx` is the page composition entry point.
 - Page-local styled wrappers belong in `ui/styled.tsx`.
 - Routes are declared in `src/app/routes` and point to page components.
+
+## Product modules
+
+- A module owns its pages, features, entities, widgets, module-local shared code, and public `index.ts`.
+- Code outside a module imports module functionality only through that module's public `index.ts`.
+- Do not import internal files from another module. If a dependency is needed by multiple modules, move it to `src/shared` only when it is truly application-wide.
+- `src/app/routes` wires module pages into the application; module business logic stays under `src/modules/<module-name>`.
+- Keep module-specific API adapters and types inside the module unless the API is genuinely shared by the whole application.
 
 ## Providers and layouts
 
