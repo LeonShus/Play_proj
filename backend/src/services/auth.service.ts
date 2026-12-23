@@ -1,6 +1,5 @@
 import { Prisma } from "../generated/prisma/client.js";
 
-import { parseBirthDay } from "../lib/birth-day.js";
 import { prisma } from "../lib/prisma.js";
 import { AppError } from "../middleware/error-handler.js";
 import { serializeUser } from "../serializers/user.serializer.js";
@@ -8,6 +7,8 @@ import type { RegisterInput, SignInInput } from "../schemas/auth.schema.js";
 import { hashPassword, verifyPassword } from "./password.service.js";
 import { createSession } from "./session.service.js";
 import type { Request } from "express";
+
+const dummyPasswordHashPromise = hashPassword("dummy-password-for-timing-normalization");
 
 export async function registerUser(input: RegisterInput, request: Request) {
   // В базу попадает только Argon2id-хэш, исходный пароль не сохраняется.
@@ -17,7 +18,6 @@ export async function registerUser(input: RegisterInput, request: Request) {
       data: {
         name: input.name,
         email: input.email,
-        birthDay: parseBirthDay(input.birthDay),
         password,
       },
     });
@@ -34,7 +34,8 @@ export async function registerUser(input: RegisterInput, request: Request) {
 export async function signInUser(input: SignInInput, request: Request) {
   // Сначала находим пользователя по нормализованному email.
   const user = await prisma.user.findUnique({ where: { email: input.email } });
-  if (!user || !(await verifyPassword(user.password, input.password))) {
+  const passwordHash = user?.password ?? (await dummyPasswordHashPromise);
+  if (!(await verifyPassword(passwordHash, input.password)) || !user) {
     throw new AppError(401, "INVALID_CREDENTIALS", "Email or password is incorrect");
   }
 

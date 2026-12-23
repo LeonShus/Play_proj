@@ -1,41 +1,17 @@
 import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
-import { z } from "zod";
 
 import { LoginForm } from "@/features/LoginForm";
+import { RegisterForm } from "@/features/RegisterForm";
 import {
   getGetCurrentUserQueryKey,
   useGetCurrentUser,
-  useRegister,
   useSignOut,
 } from "@/shared/api/auth";
 import { getGetUsersQueryKey } from "@/shared/api/users";
 import type { GetCurrentUser200User } from "@/generated/model";
-import { Input } from "@/shared/ui/windows95";
-
-// Локальные схемы уточняют пользовательский ввод до отправки в API.
-const registerSchema = z.object({
-  name: z.string().trim().min(1, "Введите имя").max(120, "Имя слишком длинное"),
-  email: z.string().trim().email("Введите корректный email"),
-  birthDay: z
-    .string()
-    .refine(
-      (value) => value === "" || /^\d{4}-\d{2}-\d{2}$/.test(value),
-      "Введите корректную дату",
-    ),
-  password: z.string().min(12, "Пароль должен содержать минимум 12 символов"),
-});
-
-// Формы используют типы, выведенные непосредственно из Zod-схем.
-type RegisterFormValues = z.infer<typeof registerSchema>;
 
 type AuthMode = "sign-in" | "register";
-
-function FieldError({ message }: { message?: string }) {
-  return message ? <p className="mt-1 text-sm text-red-600">{message}</p> : null;
-}
 
 // Общий каркас переключаемых состояний авторизации.
 function AuthFormShell({
@@ -68,76 +44,6 @@ function AuthFormShell({
       </div>
       <div className="mt-6">{children}</div>
     </section>
-  );
-}
-
-// Форма регистрации нормализует пустой день рождения в undefined.
-function RegisterForm({ onSuccess }: { onSuccess: () => Promise<void> }) {
-  const mutation = useRegister();
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<RegisterFormValues>({
-    resolver: zodResolver(registerSchema),
-    defaultValues: { name: "", email: "", birthDay: "", password: "" },
-  });
-
-  const onSubmit = async (values: RegisterFormValues) => {
-    // Регистрация сразу создаёт серверную cookie-сессию.
-    try {
-      await mutation.mutateAsync({
-        data: {
-          ...values,
-          birthDay: values.birthDay || undefined,
-        },
-      });
-      await onSuccess();
-    } catch {
-      // Ошибка уже доступна в mutation.error и отображается ниже формы.
-    }
-  };
-
-  return (
-    <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
-      <label className="block text-sm font-medium text-slate-700">
-        Имя
-        <Input autoComplete="name" className="mt-1" type="text" {...register("name")} />
-        <FieldError message={errors.name?.message} />
-      </label>
-      <label className="block text-sm font-medium text-slate-700">
-        Email
-        <Input autoComplete="email" className="mt-1" type="email" {...register("email")} />
-        <FieldError message={errors.email?.message} />
-      </label>
-      <label className="block text-sm font-medium text-slate-700">
-        День рождения
-        <Input className="mt-1" type="date" {...register("birthDay")} />
-        <FieldError message={errors.birthDay?.message} />
-      </label>
-      <label className="block text-sm font-medium text-slate-700">
-        Пароль
-        <Input
-          autoComplete="new-password"
-          className="mt-1"
-          type="password"
-          {...register("password")}
-        />
-        <FieldError message={errors.password?.message} />
-      </label>
-      {mutation.isError ? (
-        <p className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-          Не удалось создать аккаунт. Возможно, такой email уже зарегистрирован.
-        </p>
-      ) : null}
-      <button
-        className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-semibold text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-60"
-        disabled={isSubmitting || mutation.isPending}
-        type="submit"
-      >
-        {mutation.isPending ? "Создаём аккаунт…" : "Зарегистрироваться"}
-      </button>
-    </form>
   );
 }
 

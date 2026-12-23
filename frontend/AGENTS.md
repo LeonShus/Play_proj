@@ -71,6 +71,22 @@ release. Add a tool name to select part of the graph. For example, run
 - `index.ts` exports the provider and only its public hooks and types.
 - Put providers in `AppProviders` or the root `App` according to whether they need access to router context.
 
+### Authentication routes
+
+- `AuthLayout` is the single route guard for `protected` and `guest` route groups.
+- Protected pages redirect unauthenticated users to `/login`; guest auth pages redirect authenticated users to `/`.
+- The guard must distinguish an expected API `401` from backend/network failures. Network or server errors should show retry UI rather than redirecting to login.
+- Session credentials use the shared HTTP client with `credentials: "include"`; do not move session tokens into `localStorage`, `sessionStorage`, or readable cookies.
+- Auth forms belong in `src/features`, while route-level composition belongs in `src/pages` and `src/app/routes`.
+- Registration and password reset must validate password confirmation on the client and rely on backend validation as the security boundary.
+- The reset-password token is read from the URL only for submitting the reset request; never log or persist it in application storage.
+
+### Auth API and generated code
+
+- Keep handwritten API entry points under `src/shared/api/[module]`.
+- Regenerate Orval output after changing backend OpenAPI: `cd backend && pnpm openapi:generate`, then `cd frontend && pnpm api:generate`.
+- Do not manually edit `src/generated/`; changes there are generated from the OpenAPI contract.
+
 ## Styling and theme
 
 - Use Emotion for styled components. Do not add inline `style` props for UI-kit sizing, spacing, variants, or states.

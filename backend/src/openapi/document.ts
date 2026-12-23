@@ -1,8 +1,16 @@
 import { createDocument } from "zod-openapi";
 
 import { healthResponseSchema, readyResponseSchema } from "../schemas/health.schema.js";
-import { registerSchema, signInSchema } from "../schemas/auth.schema.js";
+import {
+  forgotPasswordSchema,
+  passwordResetRequestResponseSchema,
+  passwordResetResponseSchema,
+  registerSchema,
+  resetPasswordSchema,
+  signInSchema,
+} from "../schemas/auth.schema.js";
 import { userEnvelopeSchema, usersEnvelopeSchema } from "../schemas/user.schema.js";
+import { usersQuerySchema } from "../schemas/user.schema.js";
 
 export const apiDocument = createDocument({
   openapi: "3.1.0",
@@ -77,6 +85,36 @@ export const apiDocument = createDocument({
         },
       },
     },
+    "/api/auth/forgot-password": {
+      post: {
+        operationId: "forgotPassword",
+        requestBody: {
+          required: true,
+          content: { "application/json": { schema: forgotPasswordSchema } },
+        },
+        responses: {
+          202: {
+            description: "Password reset request accepted",
+            content: { "application/json": { schema: passwordResetRequestResponseSchema } },
+          },
+        },
+      },
+    },
+    "/api/auth/reset-password": {
+      post: {
+        operationId: "resetPassword",
+        requestBody: {
+          required: true,
+          content: { "application/json": { schema: resetPasswordSchema } },
+        },
+        responses: {
+          200: {
+            description: "Password reset successfully",
+            content: { "application/json": { schema: passwordResetResponseSchema } },
+          },
+        },
+      },
+    },
     "/api/auth/sign-out": {
       post: {
         operationId: "signOut",
@@ -118,6 +156,15 @@ export const apiDocument = createDocument({
     "/api/users": {
       get: {
         operationId: "getUsers",
+        security: [{ sessionCookie: [] }],
+        parameters: [
+          {
+            name: "limit",
+            in: "query",
+            required: false,
+            schema: { type: "integer", minimum: 1, maximum: 50, default: 50 },
+          },
+        ],
         responses: {
           200: {
             description: "Users",

@@ -1,5 +1,15 @@
 import { env } from "@/shared/lib/env";
 
+export class ApiError extends Error {
+  readonly status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+  }
+}
+
 export async function customFetch<T>(url: string, options?: RequestInit): Promise<T> {
   // Общий клиент добавляет JSON-заголовок и передаёт cookie-сессию браузера.
   const headers = new Headers(options?.headers);
@@ -16,7 +26,7 @@ export async function customFetch<T>(url: string, options?: RequestInit): Promis
 
   // Все ошибки API проходят через единый контракт исключения.
   if (!response.ok) {
-    throw new Error(`API request failed with status ${response.status}`);
+    throw new ApiError(data?.error?.message ?? `API request failed with status ${response.status}`, response.status);
   }
 
   return {

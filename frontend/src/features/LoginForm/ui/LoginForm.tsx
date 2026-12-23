@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 
 import { useSignIn } from "@/shared/api/auth";
-import { FormField, Input, Stack, useToast } from "@/shared/ui/windows95";
+import { FormField, Input, Link, Stack, useToast } from "@/shared/ui/windows95";
 
 import { StyledLoginForm, StyledSubmitButton } from "./styled";
 
@@ -53,6 +53,14 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
         <StyledSubmitButton disabled={isSubmitting || mutation.isPending} type="submit">
           {mutation.isPending ? "Выполняем вход…" : "Войти"}
         </StyledSubmitButton>
+        <Stack align="center" direction="row" justify="between" gap="sm">
+          <Link to="/register" underline="hover">
+            Зарегистрироваться
+          </Link>
+          <Link to="/forgot-password" underline="hover">
+            Забыли пароль?
+          </Link>
+        </Stack>
       </Stack>
     </StyledLoginForm>
   );

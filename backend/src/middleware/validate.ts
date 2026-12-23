@@ -17,7 +17,7 @@ export function validate(part: RequestPart, schema: ZodType): RequestHandler {
 
     if (part === "body") request.body = result.data;
     if (part === "params") request.params = result.data as typeof request.params;
-    if (part === "query") request.query = result.data as typeof request.query;
+    if (part === "query") Object.assign(request.query, result.data);
 
     next();
   };

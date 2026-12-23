@@ -5,6 +5,8 @@ import type { Request } from "express";
 import { prisma } from "../lib/prisma.js";
 import { env } from "../lib/env.js";
 
+const sessionTouchIntervalMs = 5 * 60 * 1000;
+
 const sessionTtlMs = env.SESSION_TTL_DAYS * 24 * 60 * 60 * 1000;
 
 // В базе хранится SHA-256 токена, а не значение из cookie.
@@ -35,17 +37,31 @@ export async function getSessionByToken(token: string) {
   // Сессия действительна только до истечения срока и отзыва.
   const session = await prisma.session.findUnique({
     where: { tokenHash: hashToken(token) },
-    include: { user: true },
+    include: {
+      user: {
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          birthDay: true,
+          createdAt: true,
+          updatedAt: true,
+          password: false,
+        },
+      },
+    },
   });
 
   if (!session || session.revokedAt || session.expiresAt <= new Date()) {
     return null;
   }
 
-  await prisma.session.update({
-    where: { id: session.id },
-    data: { lastUsedAt: new Date() },
-  });
+  if (!session.lastUsedAt || session.lastUsedAt.getTime() <= Date.now() - sessionTouchIntervalMs) {
+    await prisma.session.update({
+      where: { id: session.id },
+      data: { lastUsedAt: new Date() },
+    });
+  }
 
   return session;
 }

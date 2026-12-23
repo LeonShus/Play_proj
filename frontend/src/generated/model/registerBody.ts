@@ -13,10 +13,14 @@ export type RegisterBody = {
   name: string;
   /** @pattern ^(?:[A-Za-z0-9_'+\-]+\.)*[A-Za-z0-9_'+\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$ */
   email: string;
-  birthDay?: string | null;
   /**
      * @minLength 12
      * @maxLength 128
      */
   password: string;
+  /**
+     * @minLength 12
+     * @maxLength 128
+     */
+  passwordConfirmation: string;
 };
