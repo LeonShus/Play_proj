@@ -26,11 +26,64 @@ release. Add a tool name to select part of the graph. For example, run
 
 <!--VITE PLUS END-->
 
-## UI component structure
+## Frontend structure
 
-- Each shared UI element lives in a PascalCase folder named after the element, for example `shared/ui/windows95/Button`.
+- The frontend uses a custom FSD structure. There is no global `components/` folder.
+- `src/app/` contains application composition: `App.tsx`, providers, layouts, and routes.
+- `src/shared/` contains code that is genuinely shared across the frontend: UI kit, API entry points, and common libraries.
+- `src/features/[Feature]/` contains a complete user action or scenario, such as `LoginForm`.
+- `src/modules/[module]/` contains domain modules and module-local `shared`, `entity`, and `widget` code.
+- `src/pages/[page]/` only composes a page and route-level state. Business logic belongs in a feature or module.
+- A new root-level folder under `src/` requires an explicit reason and must be documented in the root README.
+
+## Component and folder structure
+
+- Every shared UI element lives in a PascalCase folder named after the element, for example `src/shared/ui/windows95/Button`.
 - The element folder contains `index.ts`, which exports only that element and its public types.
 - `ui/Component.tsx` contains the component API, native props, behavior, and ref forwarding.
 - `ui/styled.tsx` contains Emotion styled elements and wrappers next to the component. Every styled element inside the file uses a PascalCase name with the `Styled` prefix.
 - `stories/` contains the component stories and any story-only mocks, fixtures, or helpers.
-- Shared visual tokens belong to the theme object at the UI-kit root and are imported by styled elements instead of being hardcoded.
+- Internal types, context, hooks, and helpers that belong only to the element stay inside its `ui/` folder.
+- Files containing JSX use `.tsx`; files without JSX use `.ts`.
+
+## Features
+
+- Every feature lives in its own PascalCase folder under `src/features`.
+- A feature exposes a public `index.ts` and keeps its implementation in `ui/`.
+- The main file has the same name as the feature and uses `.tsx`, for example `src/features/LoginForm/ui/LoginForm.tsx`.
+- Feature-local styled wrappers, schemas, types, context, hooks, and helpers stay inside that feature's `ui/` folder.
+- Features may import from `shared`, but `shared` must never import from a feature.
+- Pages compose features; they must not duplicate feature business logic.
+
+## Pages
+
+- Each page lives in its own folder under `src/pages/[page]`.
+- `page.tsx` is the page composition entry point.
+- Page-local styled wrappers belong in `ui/styled.tsx`.
+- Routes are declared in `src/app/routes` and point to page components.
+
+## Providers and layouts
+
+- Every global provider or layout gets its own PascalCase folder under `src/app/providers`.
+- The provider/layout folder contains `index.ts` and `ui/`.
+- `ui/[Provider].tsx` contains the provider or layout component.
+- Provider-local context, hooks, and styled wrappers stay inside that provider's `ui/` folder.
+- `index.ts` exports the provider and only its public hooks and types.
+- Put providers in `AppProviders` or the root `App` according to whether they need access to router context.
+
+## Styling and theme
+
+- Use Emotion for styled components. Do not add inline `style` props for UI-kit sizing, spacing, variants, or states.
+- The application provides `windows95Theme` through Emotion `ThemeProvider`.
+- Styled callbacks read the theme from props: `({ theme }) => ({ ... })`.
+- Colors, dimensions, spacing, and responsive values come from `theme`; do not duplicate hardcoded design tokens.
+- UI-kit components use ready-made props and presets instead of local one-off styling.
+
+## Naming and public imports
+
+- React components and component folders use `PascalCase`.
+- The main component file has the same name as its component, for example `LoginForm.tsx`.
+- Styled components use the `Styled` prefix.
+- React hooks start with `use`, for example `useLayoutContext.ts`.
+- Context files are named after the subject, for example `layout-context.ts`.
+- Import public APIs through `index.ts`; do not expose internal implementation files without a reason.
