@@ -10,6 +10,8 @@
 - `src/app.ts` and `src/routes/index.ts` compose modules; they must not contain product business logic.
 - Shared infrastructure such as Prisma, environment configuration, error handling, authentication middleware, and common utilities may be imported by modules.
 - Keep module tests next to the module or in the backend test suite, but preserve the module boundary in test imports.
+- Every product module must have its module documentation in a `README.md` at the module root: `src/modules/<module-name>/README.md`.
+- Keep module-specific API behavior, data flow, configuration, and extension notes in that README. Do not place module documentation in a nested `controllers`, `services`, or `routes` directory.
 
 ## Extractability
 

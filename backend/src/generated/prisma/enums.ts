@@ -9,7 +9,30 @@
 * 🟢 You can import this file directly.
 */
 
+export const ExpenseSource = {
+  RECEIPT_PHOTO: 'RECEIPT_PHOTO',
+  MANUAL: 'MANUAL'
+} as const
+
+export type ExpenseSource = (typeof ExpenseSource)[keyof typeof ExpenseSource]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const ExpenseItemSource = {
+  RECOGNIZED: 'RECOGNIZED',
+  MANUAL: 'MANUAL',
+  CORRECTED: 'CORRECTED'
+} as const
+
+export type ExpenseItemSource = (typeof ExpenseItemSource)[keyof typeof ExpenseItemSource]
+
+
+export const ExpenseDraftStatus = {
+  PROCESSING: 'PROCESSING',
+  AWAITING_CONFIRMATION: 'AWAITING_CONFIRMATION',
+  CONFIRMED: 'CONFIRMED',
+  CANCELLED: 'CANCELLED',
+  FAILED: 'FAILED',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type ExpenseDraftStatus = (typeof ExpenseDraftStatus)[keyof typeof ExpenseDraftStatus]

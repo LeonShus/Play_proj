@@ -11,6 +11,17 @@ import {
 } from "../schemas/auth.schema.js";
 import { userEnvelopeSchema, usersEnvelopeSchema } from "../schemas/user.schema.js";
 import { usersQuerySchema } from "../schemas/user.schema.js";
+import {
+  confirmResponseSchema,
+  draftEnvelopeSchema,
+  editableDraftPayloadSchema,
+  apiErrorResponseSchema,
+} from "../modules/shopping-tracker/schemas/expense-draft.schema.js";
+
+const apiErrorResponse = (description = "API error") => ({
+  description,
+  content: { "application/json": { schema: apiErrorResponseSchema } },
+});
 
 export const apiDocument = createDocument({
   openapi: "3.1.0",
@@ -170,6 +181,116 @@ export const apiDocument = createDocument({
             description: "Users",
             content: { "application/json": { schema: usersEnvelopeSchema } },
           },
+        },
+      },
+    },
+    "/api/shopping-tracker/expense-drafts/parse": {
+      post: {
+        operationId: "parseExpenseReceipt",
+        security: [{ sessionCookie: [] }],
+        requestBody: {
+          required: true,
+          content: {
+            "multipart/form-data": {
+              schema: {
+                type: "object",
+                required: ["file"],
+                properties: {
+                  file: { type: "string", format: "binary" },
+                },
+                additionalProperties: false,
+              },
+            },
+          },
+        },
+        responses: {
+          201: {
+            description: "Expense draft created",
+            content: { "application/json": { schema: draftEnvelopeSchema } },
+          },
+          400: apiErrorResponse("Invalid multipart request"),
+          401: apiErrorResponse("Authentication required"),
+          413: apiErrorResponse("Uploaded image is too large"),
+          422: apiErrorResponse("Uploaded image or recognition result is invalid"),
+          502: apiErrorResponse("Recognition provider failed"),
+          504: apiErrorResponse("Recognition provider timed out"),
+        },
+      },
+    },
+    "/api/shopping-tracker/expense-drafts/{id}": {
+      get: {
+        operationId: "getExpenseDraft",
+        security: [{ sessionCookie: [] }],
+        parameters: [
+          {
+            name: "id",
+            in: "path",
+            required: true,
+            schema: { type: "string", format: "uuid" },
+          },
+        ],
+        responses: {
+          200: {
+            description: "Expense draft",
+            content: { "application/json": { schema: draftEnvelopeSchema } },
+          },
+          401: apiErrorResponse("Authentication required"),
+          404: apiErrorResponse("Draft was not found"),
+        },
+      },
+      patch: {
+        operationId: "updateExpenseDraft",
+        security: [{ sessionCookie: [] }],
+        parameters: [
+          {
+            name: "id",
+            in: "path",
+            required: true,
+            schema: { type: "string", format: "uuid" },
+          },
+        ],
+        requestBody: {
+          required: true,
+          content: { "application/json": { schema: editableDraftPayloadSchema } },
+        },
+        responses: {
+          200: {
+            description: "Expense draft updated",
+            content: { "application/json": { schema: draftEnvelopeSchema } },
+          },
+          400: apiErrorResponse("Invalid draft payload"),
+          401: apiErrorResponse("Authentication required"),
+          404: apiErrorResponse("Draft was not found"),
+          409: apiErrorResponse("Draft cannot be changed"),
+          422: apiErrorResponse("Category or payload is invalid"),
+        },
+      },
+    },
+    "/api/shopping-tracker/expense-drafts/{id}/confirm": {
+      post: {
+        operationId: "confirmExpenseDraft",
+        security: [{ sessionCookie: [] }],
+        parameters: [
+          {
+            name: "id",
+            in: "path",
+            required: true,
+            schema: { type: "string", format: "uuid" },
+          },
+        ],
+        responses: {
+          201: {
+            description: "Expense created from draft",
+            content: { "application/json": { schema: confirmResponseSchema } },
+          },
+          200: {
+            description: "Previously confirmed expense returned",
+            content: { "application/json": { schema: confirmResponseSchema } },
+          },
+          401: apiErrorResponse("Authentication required"),
+          404: apiErrorResponse("Draft was not found"),
+          409: apiErrorResponse("Draft cannot be confirmed"),
+          422: apiErrorResponse("Draft payload or category is invalid"),
         },
       },
     },

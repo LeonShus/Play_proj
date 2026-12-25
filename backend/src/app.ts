@@ -6,10 +6,11 @@ import helmet from "helmet";
 import { errorHandler } from "./middleware/error-handler.js";
 import { notFoundHandler } from "./middleware/not-found.js";
 import { env } from "./lib/env.js";
-import { apiRouter } from "./routes/index.js";
+import { createApiRouter } from "./routes/index.js";
 import { AppError } from "./middleware/error-handler.js";
+import type { ReceiptRecognitionProvider } from "./modules/shopping-tracker/providers/receipt-recognition.provider.js";
 
-export function createApp() {
+export function createApp(options: { receiptRecognitionProvider?: ReceiptRecognitionProvider } = {}) {
   const app = express();
 
   // Глобальная защита, CORS и разбор JSON применяются до маршрутов API.
@@ -32,7 +33,7 @@ export function createApp() {
   });
 
   // После маршрутов подключаются общий 404 и обработчик ошибок.
-  app.use("/api", apiRouter);
+  app.use("/api", createApiRouter(options));
   app.use(notFoundHandler);
   app.use(errorHandler);
 
